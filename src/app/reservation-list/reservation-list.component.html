@@ -1,0 +1,108 @@
+<div class="py-xl px-lg min-h-[calc(100vh-80px)]">
+  <div class="max-w-container-max mx-auto w-full">
+
+    <!-- Header Area -->
+    <div class="mb-xl">
+      <a [routerLink]="['/']"
+         class="inline-flex items-center gap-xs text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 mb-lg group cursor-pointer">
+        <span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+        Return Home
+      </a>
+      <div class="flex justify-between items-end border-b border-outline-variant pb-md">
+        <h1 class="text-display-lg font-bold text-primary tracking-tight">Reservation List</h1>
+        <a [routerLink]="['/new']"
+           class="text-label-md bg-primary-container text-on-primary px-lg py-sm rounded hover:opacity-90 transition-opacity cursor-pointer">
+          + New Reservation
+        </a>
+      </div>
+    </div>
+
+    <!-- Reservations -->
+    <div *ngIf="reservations.length > 0; else noReservations" class="flex flex-col gap-md">
+      <div *ngFor="let reservation of reservations"
+           class="bg-surface-container-lowest rounded-xl p-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-lg border border-outline-variant shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-all duration-300">
+
+        <!-- Guest Details -->
+        <div class="flex flex-col min-w-[220px]">
+          <h2 class="text-title-lg text-primary mb-xs">{{ reservation.guestName }}</h2>
+          <div class="flex items-center gap-sm text-body-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>{{ reservation.guestEmail }}</span>
+          </div>
+        </div>
+
+        <!-- Room -->
+        <div class="flex flex-col items-start md:items-center min-w-[140px] px-md md:border-l md:border-r border-outline-variant">
+          <span class="text-caption text-on-surface-variant uppercase tracking-widest mb-xs">Room</span>
+          <div class="flex items-center gap-sm text-headline-md text-primary">
+            <span class="material-symbols-outlined text-secondary">meeting_room</span>
+            <span>{{ reservation.roomNumber }}</span>
+          </div>
+        </div>
+
+        <!-- Guests -->
+        <div class="flex flex-col items-start md:items-center min-w-[120px]">
+          <span class="text-caption text-on-surface-variant uppercase tracking-widest mb-xs">Guests</span>
+          <div class="flex items-center gap-sm mt-xs">
+            <!-- Adults badge -->
+            <div class="flex items-center gap-xs bg-primary/10 text-primary px-sm py-[3px] rounded-full border border-primary/20">
+              <span class="material-symbols-outlined text-[15px]">person</span>
+              <span class="text-label-sm font-medium">{{ reservation.adultNumber }}</span>
+            </div>
+            <!-- Children badge -->
+            <div class="flex items-center gap-xs bg-secondary/10 text-secondary px-sm py-[3px] rounded-full border border-secondary/20">
+              <span class="material-symbols-outlined text-[15px]">child_care</span>
+              <span class="text-label-sm font-medium">{{ reservation.childNumber }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dates -->
+        <div class="flex flex-col min-w-[280px] bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+          <div class="flex justify-between items-center mb-xs">
+            <span class="text-caption text-on-surface-variant">Check-In</span>
+            <span class="text-caption text-on-surface-variant">Check-Out</span>
+          </div>
+          <div class="flex justify-between items-center text-label-md text-primary">
+            <span>{{ reservation.checkInDate | date }}</span>
+            <span class="material-symbols-outlined text-outline-variant text-[18px]">arrow_right_alt</span>
+            <span>{{ reservation.checkOutDate | date }}</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-end gap-sm min-w-[140px] mt-md md:mt-0">
+          <button (click)="editReservation(reservation.id)"
+            class="text-label-md text-on-surface bg-surface-container-low border border-outline-variant px-md py-sm rounded hover:bg-surface-variant transition-colors duration-200 flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]">edit</span>
+            Edit
+          </button>
+          <button (click)="deleteReservation(reservation.id)"
+            class="text-label-md text-error bg-transparent border border-error/30 px-md py-sm rounded hover:bg-error-container transition-colors duration-200 flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <ng-template #noReservations>
+      <div class="p-xl bg-surface-container-lowest border border-outline-variant border-dashed rounded-xl flex flex-col items-center justify-center text-center py-[80px]">
+        <div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-lg">
+          <span class="material-symbols-outlined text-[32px] text-outline">calendar_today</span>
+        </div>
+        <h3 class="text-title-lg text-primary mb-sm">No reservations found.</h3>
+        <p class="text-body-md text-on-surface-variant max-w-md mx-auto mb-lg">
+          You currently have no upcoming stays. Create a new reservation to get started.
+        </p>
+        <a [routerLink]="['/new']"
+           class="text-label-md bg-primary-container text-on-primary px-lg py-sm rounded hover:opacity-90 transition-opacity cursor-pointer">
+          Create Reservation
+        </a>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

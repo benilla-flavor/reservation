@@ -1,0 +1,106 @@
+<div class="flex flex-col min-h-screen">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm transition-all duration-500">
+    <nav class="flex justify-between items-center px-10 py-5 max-w-[1440px] mx-auto">
+      <!-- Brand -->
+      <div class="flex items-center gap-12">
+        <a [routerLink]="['/']" class="font-display-luxury text-2xl tracking-widest text-primary cursor-pointer">
+          Papatantan
+        </a>
+        <div class="hidden md:flex gap-8 items-center">
+          <a [routerLink]="['/rooms']"
+             routerLinkActive="text-primary border-b-2 border-primary"
+             class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1">Suites</a>
+          <a [routerLink]="['/dining']"
+             routerLinkActive="text-primary border-b-2 border-primary"
+             class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1">Dining</a>
+          <a [routerLink]="['/wellness']"
+             routerLinkActive="text-primary border-b-2 border-primary"
+             class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1">Wellness</a>
+        </div>
+      </div>
+      <!-- Actions -->
+      <div class="flex items-center gap-6">
+        <!-- Admin quick link — only visible to admin/staff -->
+        <a *ngIf="supabase.isAdmin"
+           [routerLink]="['/admin']"
+           class="hidden md:flex items-center gap-1.5 text-xs font-bold bg-primary/10 text-primary border border-primary/20 px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-all">
+          <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+          Admin
+        </a>
+
+        <!-- Logged in: show avatar + dropdown -->
+        <ng-container *ngIf="user; else signedOut">
+          <a [routerLink]="['/my-reservations']"
+            class="flex items-center gap-2 border border-outline-variant px-4 py-2 rounded-full hover:border-primary transition-colors cursor-pointer">
+            <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold">
+              {{ (user.email || 'G').charAt(0).toUpperCase() }}
+            </div>
+            <span class="font-label-caps text-label-caps text-on-surface hidden md:block">My Stays</span>
+          </a>
+          <button (click)="signOut()"
+            class="hidden md:block font-label-caps text-label-caps text-on-surface-variant hover:text-error transition-colors">
+            Sign Out
+          </button>
+        </ng-container>
+        <!-- Not logged in -->
+        <ng-template #signedOut>
+          <button (click)="goToAuth()"
+            class="hidden md:block font-label-caps text-label-caps text-on-surface-variant border border-outline-variant px-5 py-2.5 rounded-full hover:border-primary transition-colors">
+            Sign In
+          </button>
+        </ng-template>
+        <a [routerLink]="['/rooms']"
+          class="px-8 py-3 bg-primary text-on-primary rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all active:scale-95">
+          Book Now
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main class="flex-grow pt-[80px]">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-highest w-full py-16 border-t border-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-10 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="space-y-4">
+        <span class="font-display-luxury text-2xl text-primary block">Papatantan</span>
+        <p class="text-on-surface-variant font-body-md leading-relaxed max-w-xs">
+          Crafting extraordinary memories across the globe's most breathtaking destinations.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-on-surface mb-6 uppercase">Explore</h4>
+        <ul class="space-y-3">
+          <li><a [routerLink]="['/rooms']" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Our Suites</a></li>
+          <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Gastronomy</a></li>
+          <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Wellness</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-on-surface mb-6 uppercase">Support</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Contact Us</a></li>
+          <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Terms of Service</a></li>
+          <li><a href="#" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-on-surface mb-6 uppercase">Contact</h4>
+        <p class="text-on-surface-variant font-body-md">123 Serenity Blvd</p>
+        <p class="text-on-surface-variant font-body-md">contact&#64;papatantan.com</p>
+        <p class="text-on-surface-variant font-body-md">+1 (800) 555-SERENE</p>
+      </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-10 mt-12 pt-8 border-t border-outline-variant/30">
+      <p class="text-center font-body-md text-on-surface-variant opacity-60">
+        © 2024 Papatantan Luxury Resorts. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</div>

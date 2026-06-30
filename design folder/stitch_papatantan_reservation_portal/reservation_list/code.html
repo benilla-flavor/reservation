@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservation List - Papatantan</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#171c1f",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary": "#725c00",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-fixed": "#ffe081",
+                        "tertiary": "#000000",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#231b00",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "outline": "#76777d",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#808488",
+                        "on-secondary-fixed-variant": "#564500",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464d",
+                        "secondary-container": "#fdd755",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#213145",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#735d00",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed": "#171c1f",
+                        "secondary-fixed-dim": "#e8c344",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#dfe3e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Shared Component: TopNavBar -->
+<header class="bg-surface-container-lowest fixed w-full top-0 h-20 border-b border-outline-variant z-50">
+<div class="flex justify-between items-center w-full px-lg max-w-container-max mx-auto h-full">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary" href="/">
+                Papatantan
+            </a>
+<!-- Navigation Links -->
+<nav class="hidden md:flex gap-xl h-full items-center">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="/destinations">
+                    Destinations
+                </a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="/experiences">
+                    Experiences
+                </a>
+<!-- Active Navigation Item -->
+<a class="text-label-md font-label-md text-secondary border-b-2 border-secondary pb-1 opacity-80 transition-all duration-200 flex items-center h-full mt-[2px]" href="/list">
+                    Reservations
+                </a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="/about">
+                    About Us
+                </a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-md">
+<button class="hidden md:block text-label-md font-label-md text-primary bg-transparent border border-primary px-lg py-sm rounded hover:bg-surface-container-low transition-colors duration-300">
+                    Sign In
+                </button>
+<button class="text-label-md font-label-md bg-primary-container text-on-primary px-lg py-sm rounded hover:opacity-90 transition-opacity duration-300">
+                    Book Now
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-xl px-lg">
+<div class="max-w-container-max mx-auto w-full">
+<!-- Header Area -->
+<div class="mb-xl">
+<a class="inline-flex items-center gap-xs text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200 mb-lg group" href="/">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Return Home
+                </a>
+<div class="flex justify-between items-end border-b border-outline-variant pb-md">
+<h1 class="text-display-lg font-display-lg text-primary tracking-tight">Reservation List</h1>
+</div>
+</div>
+<!-- Reservation List -->
+<div class="flex flex-col gap-md">
+<!-- Reservation Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-lg border border-outline-variant shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-all duration-300 group">
+<!-- Guest Details -->
+<div class="flex flex-col min-w-[220px]">
+<h2 class="text-title-lg font-title-lg text-primary mb-xs">John Doe</h2>
+<div class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>john@example.com</span>
+</div>
+</div>
+<!-- Room Details -->
+<div class="flex flex-col items-start md:items-center min-w-[140px] px-md md:border-l md:border-r border-outline-variant">
+<span class="text-caption font-caption text-on-surface-variant uppercase tracking-widest mb-xs">Room</span>
+<div class="flex items-center gap-sm text-headline-md font-headline-md text-primary">
+<span class="material-symbols-outlined text-secondary">meeting_room</span>
+<span>302</span>
+</div>
+</div>
+<!-- Date Details -->
+<div class="flex flex-col min-w-[280px] bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<div class="flex justify-between items-center mb-xs">
+<span class="text-caption font-caption text-on-surface-variant">Check-In</span>
+<span class="text-caption font-caption text-on-surface-variant">Check-Out</span>
+</div>
+<div class="flex justify-between items-center text-label-md font-label-md text-primary">
+<span>Jun 10, 2026</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">arrow_right_alt</span>
+<span>Jun 14, 2026</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end min-w-[140px] mt-md md:mt-0">
+<button class="text-label-md font-label-md text-secondary bg-transparent hover:opacity-70 transition-opacity duration-200 flex items-center gap-xs">
+                            View Details
+                            <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Reservation Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-lg border border-outline-variant shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-all duration-300 group">
+<div class="flex flex-col min-w-[220px]">
+<h2 class="text-title-lg font-title-lg text-primary mb-xs">Sarah Jenkins</h2>
+<div class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>s.jenkins@corporate.com</span>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-center min-w-[140px] px-md md:border-l md:border-r border-outline-variant">
+<span class="text-caption font-caption text-on-surface-variant uppercase tracking-widest mb-xs">Room</span>
+<div class="flex items-center gap-sm text-headline-md font-headline-md text-primary">
+<span class="material-symbols-outlined text-secondary">meeting_room</span>
+<span>415</span>
+</div>
+</div>
+<div class="flex flex-col min-w-[280px] bg-surface-container-low p-md rounded-lg border border-outline-variant/50">
+<div class="flex justify-between items-center mb-xs">
+<span class="text-caption font-caption text-on-surface-variant">Check-In</span>
+<span class="text-caption font-caption text-on-surface-variant">Check-Out</span>
+</div>
+<div class="flex justify-between items-center text-label-md font-label-md text-primary">
+<span>Jul 02, 2026</span>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">arrow_right_alt</span>
+<span>Jul 08, 2026</span>
+</div>
+</div>
+<div class="flex items-center justify-end min-w-[140px] mt-md md:mt-0">
+<button class="text-label-md font-label-md text-secondary bg-transparent hover:opacity-70 transition-opacity duration-200 flex items-center gap-xs">
+                            View Details
+                            <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State Demonstration (Visually separated for demonstration purposes) -->
+<div class="mt-xl p-xl bg-surface-container-lowest border border-outline-variant border-dashed rounded-xl flex flex-col items-center justify-center text-center py-[80px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[32px] text-outline">calendar_today</span>
+</div>
+<h3 class="text-title-lg font-title-lg text-primary mb-sm">No reservations found.</h3>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-md mx-auto mb-lg">
+                    You currently have no upcoming stays. Explore our curated destinations to begin planning your next sophisticated getaway.
+                </p>
+<button class="text-label-md font-label-md bg-primary-container text-on-primary px-lg py-sm rounded hover:opacity-90 transition-opacity duration-300">
+                    Explore Destinations
+                </button>
+</div>
+</div>
+</main>
+<!-- Shared Component: Footer -->
+<footer class="bg-primary-container w-full py-xl mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-lg max-w-container-max mx-auto gap-lg">
+<div class="text-title-lg font-title-lg font-bold text-on-primary-container">
+                Papatantan
+            </div>
+<div class="flex flex-wrap gap-lg justify-center">
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity focus:outline-none focus:ring-1 focus:ring-secondary-fixed rounded" href="#">Privacy Policy</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity focus:outline-none focus:ring-1 focus:ring-secondary-fixed rounded" href="#">Terms of Service</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity focus:outline-none focus:ring-1 focus:ring-secondary-fixed rounded" href="#">Sustainability</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity focus:outline-none focus:ring-1 focus:ring-secondary-fixed rounded" href="#">Careers</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity focus:outline-none focus:ring-1 focus:ring-secondary-fixed rounded" href="#">Press</a>
+</div>
+<div class="text-caption font-caption text-on-primary-container opacity-80">
+                © 2024 Papatantan Luxury Resorts. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

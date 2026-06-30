@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Papatantan | Luxury Suites</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#494551",
+                    "inverse-primary": "#cfbcff",
+                    "surface": "#fdf7ff",
+                    "on-surface": "#1d1b20",
+                    "on-primary-container": "#e0d2ff",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-background": "#1d1b20",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "primary-fixed": "#e9ddff",
+                    "surface-variant": "#e6e0e9",
+                    "secondary-container": "#e1d4fd",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#503d00",
+                    "background": "#fdf7ff",
+                    "secondary-fixed": "#e9ddff",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f5eff7",
+                    "surface-container-high": "#ece6ee",
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "surface-container": "#f2ecf4",
+                    "outline": "#7a7582",
+                    "inverse-surface": "#322f35",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#ded8e0",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "surface-container-low": "#f8f2fa",
+                    "secondary": "#63597c",
+                    "primary": "#4f378a",
+                    "tertiary-container": "#c9a74d",
+                    "on-secondary-container": "#645a7d",
+                    "surface-bright": "#fdf7ff",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#cbc4d2",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#765b00",
+                    "surface-tint": "#6750a4",
+                    "surface-container-highest": "#e6e0e9",
+                    "on-primary-fixed": "#22005d",
+                    "on-secondary-fixed": "#1f1635",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#cfbcff",
+                    "tertiary-fixed": "#ffdf93",
+                    "primary-container": "#6750a4",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "admin-data": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "display-luxury": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-shadow {
+            box-shadow: 0 20px 40px rgba(26,26,26,0.04);
+        }
+        .luxury-border-hover:hover {
+            border-color: #c9a74d;
+        }
+        .glass-panel {
+            background: rgba(253, 247, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-10 py-6 max-w-[1440px] mx-auto">
+<div class="font-display-luxury text-display-luxury tracking-widest text-primary dark:text-inverse-primary cursor-pointer">Papatantan</div>
+<nav class="hidden md:flex gap-10">
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-body-md" href="#">Suites</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Experience</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Dining</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Wellness</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Gallery</a>
+</nav>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:opacity-80 transition-opacity duration-300" data-icon="language">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:opacity-80 transition-opacity duration-300" data-icon="person">person</span>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:opacity-90 transition-all active:scale-95 duration-200">Book Now</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24 px-10 max-w-[1440px] mx-auto min-h-screen">
+<!-- Breadcrumbs & Title -->
+<div class="mb-12">
+<nav class="flex items-center gap-2 mb-4 text-on-surface-variant opacity-70">
+<a class="hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Home</a>
+<span class="material-symbols-outlined text-sm" style="font-size: 14px;">chevron_right</span>
+<span class="font-label-caps text-label-caps text-primary">Rooms</span>
+</nav>
+<h1 class="font-display-luxury text-display-luxury text-on-surface">Curated Sanctuaries</h1>
+<p class="text-on-surface-variant max-w-2xl mt-4 font-body-md leading-relaxed">Discover a collection of masterfully designed spaces where organic textures meet refined modernism, overlooking the serene landscapes of the coast.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-12">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-72 flex-shrink-0">
+<div class="sticky top-32 space-y-10">
+<section>
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Price Range</h3>
+<div class="space-y-4">
+<input class="w-full accent-primary bg-surface-container-highest rounded-lg appearance-none h-1.5" max="2000" min="200" step="50" type="range"/>
+<div class="flex justify-between font-admin-data text-admin-data text-on-surface-variant">
+<span>$200</span>
+<span>$2,000+</span>
+</div>
+</div>
+</section>
+<section>
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Room Type</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Suites &amp; Penthouses</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Garden Villas</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Oceanfront Studios</span>
+</label>
+</div>
+</section>
+<section>
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Amenities</h3>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Private Pool</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Spa Services</span>
+</label>
+<label class="flex items-center gap-3 group cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">Smart Terrace</span>
+</label>
+</div>
+</section>
+</div>
+</aside>
+<!-- Room Grid -->
+<div class="flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Room Card 1 -->
+<div class="group relative bg-surface-container-lowest luxury-shadow overflow-hidden transition-all duration-500 luxury-border-hover border-b-4 border-transparent">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sun-drenched luxury oceanfront suite with floor-to-ceiling windows overlooking a turquoise sea. The interior features minimalist organic design with cream linen sofas, a low-profile oak bed, and a private stone balcony with an infinity plunge pool. The lighting is soft and golden, characteristic of a late Mediterranean afternoon. The overall aesthetic is tranquil, exclusive, and warm luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPiU4yOUfzHWFQN-so0af6DHp9oFaeg10wrFOReFx_812A2Cu7lB09e5OXDKgb_LkPSSRjwx9HJju4mBuSCLQHkSG4N8MVprkQR6uy4pb9iCQR3opVAIfMUOXpwJEKNp3PyDDzOPDkA2zIUpi3fl03suKeG1Z9KZnzUb5qlTjkl0FkcL5fp63EjEC5UDazPHyC-LTY6hha_tUuQe5eNJbeuMijWS_QmJyoC5gY7tBmYecmlfaP7Hd_tD6u8CnunMAMeaEPs3tBKXLa"/>
+<div class="absolute top-6 right-6 px-4 py-1.5 bg-surface/80 backdrop-blur-md rounded-full font-label-caps text-[10px] text-primary uppercase tracking-[0.2em]">Popular Choice</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors">Oceanfront Suite</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant opacity-80">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">group</span>
+<span class="font-admin-data text-admin-data">2 Guests</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">square_foot</span>
+<span class="font-admin-data text-admin-data">85 m²</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-display-luxury text-2xl text-primary">$450</span>
+<span class="block font-label-caps text-[10px] opacity-60 uppercase">per night</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">wifi</span> WiFi
+                                </span>
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">ac_unit</span> AC
+                                </span>
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">pool</span> Private Pool
+                                </span>
+</div>
+<button class="w-full bg-on-surface text-surface py-4 rounded-xl font-label-caps text-label-caps group-hover:bg-primary transition-colors duration-300">Book Now</button>
+</div>
+</div>
+<!-- Room Card 2 -->
+<div class="group relative bg-surface-container-lowest luxury-shadow overflow-hidden transition-all duration-500 luxury-border-hover border-b-4 border-transparent">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A lush garden deluxe room featuring a private walled courtyard filled with olive trees and aromatic lavender. The interior showcases polished concrete floors, warm walnut cabinetry, and oversized glass doors that merge the indoor and outdoor spaces. Soft morning light filters through sheer linen curtains, creating a serene and grounded atmosphere. The design follows a corporate minimalist but organic hotel aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJxPoSWSYflrYmYCstgKA5sY_6pmZQppGoWTEeGMU8XbKA0jJ1G-U1cMrobBG0WCGcgB7hU8bhU6GC2pVgDXbtnBOzqJaUaXEq6VzdF6AixWkgsSYFnkfDYWhIZqwH2wcuIQ8RXbUSD-G2xy_VCaEUvBL7Zjzoh8lvak8149RDZsoSbqOnHMP3U9-904rzRUlz_cArQQBWEzkgAx3U3VIXyLi5ks_90dZuhD6QgVi2ohF5__PV9UKMl0b3V3A44wIJJM1UTMc3PJoD"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors">Garden Deluxe</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant opacity-80">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">group</span>
+<span class="font-admin-data text-admin-data">3 Guests</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">square_foot</span>
+<span class="font-admin-data text-admin-data">110 m²</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-display-luxury text-2xl text-primary">$380</span>
+<span class="block font-label-caps text-[10px] opacity-60 uppercase">per night</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">wifi</span> WiFi
+                                </span>
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">cards</span> Private Terrace
+                                </span>
+</div>
+<button class="w-full bg-on-surface text-surface py-4 rounded-xl font-label-caps text-label-caps group-hover:bg-primary transition-colors duration-300">Book Now</button>
+</div>
+</div>
+<!-- Room Card 3 -->
+<div class="group relative bg-surface-container-lowest luxury-shadow overflow-hidden transition-all duration-500 luxury-border-hover border-b-4 border-transparent">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A majestic master penthouse with a circular skylight above a free-standing stone bathtub. The living area is furnished with high-end Italian furniture in neutral tones, and a large fireplace made of raw travertine. Panoramic views of the mountain range are visible through the wraparound windows. The mood is powerful, artistic, and extremely high-end. Lighting is theatrical but natural." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_FFKFeZwN3fybNBwy8o37uloVH3euwdSJ8R6nyYV9vOIZ-8fa6Iy3Q_eNcJ1Hq6hkWsvpw52AYxTWXhe-hLFL00DpL41SX7HbA0bhVgLQzy-Pcav1DYMk-klfRB1NzmWRymN-jNpdgFp1pQjUE6jcb3mCIntwBOWVQV_TuJ-UBM3JqaJjMqKvJF2xlgmiqrMHvN0zBamEjNPB5EPH4JMAJXKbv8XAZv_R-clOgDQ5bh_S0U7rpTh-_9I1-8XwPa_wv6H4FCDD6HGO"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors">Master Penthouse</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant opacity-80">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">group</span>
+<span class="font-admin-data text-admin-data">4 Guests</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">square_foot</span>
+<span class="font-admin-data text-admin-data">240 m²</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-display-luxury text-2xl text-primary">$1,200</span>
+<span class="block font-label-caps text-[10px] opacity-60 uppercase">per night</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">outlet</span> Butler Service
+                                </span>
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">local_bar</span> Private Bar
+                                </span>
+</div>
+<button class="w-full bg-on-surface text-surface py-4 rounded-xl font-label-caps text-label-caps group-hover:bg-primary transition-colors duration-300">Book Now</button>
+</div>
+</div>
+<!-- Room Card 4 -->
+<div class="group relative bg-surface-container-lowest luxury-shadow overflow-hidden transition-all duration-500 luxury-border-hover border-b-4 border-transparent">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist cliffside studio designed with raw natural materials and neutral colors. The room features a custom-built timber work desk and a floating bed that looks out over the ocean. Exposed stone walls and woven raffia lighting fixtures add tactile depth to the space. The atmosphere is quiet, contemplative, and perfect for a solo retreat. High-key natural light pours in from the side windows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD63nbBGlbH8dIV3yDaPib4Ya9yqMapDq6sYG7UeJTKrReG5jVKrm19LCMdV1_GJuCOABi1O3fg_1R2STANwDSAy41FJ_DHVxH0Hgj3hzvhH64_oS7DNys06y_A-qPm1bQOz501FRwYJUbyZOecFJvG9rNs8DmwUrPuJMJfex6fv7KXXzGFYpI0nBfzVsTH3yWRBa0oFVhCuoiUyRr0ZnKYVl2_DvkLI8etAIF7IoYUUeKhuawp6NkJmj92nWoAr_hhr7d9G5AEGL7o"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface group-hover:text-primary transition-colors">Cliffside Studio</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant opacity-80">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">group</span>
+<span class="font-admin-data text-admin-data">2 Guests</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" style="font-size: 18px;">square_foot</span>
+<span class="font-admin-data text-admin-data">60 m²</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-display-luxury text-2xl text-primary">$320</span>
+<span class="block font-label-caps text-[10px] opacity-60 uppercase">per night</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">coffee</span> Artisan Coffee
+                                </span>
+<span class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined" style="font-size: 14px;">speaker</span> Sonos Sound
+                                </span>
+</div>
+<button class="w-full bg-on-surface text-surface py-4 rounded-xl font-label-caps text-label-caps group-hover:bg-primary transition-colors duration-300">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-16 border-t border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-luxury text-headline-lg text-primary dark:text-inverse-primary mb-6">Papatantan</div>
+<p class="text-on-surface-variant dark:text-outline-variant font-body-md leading-relaxed">Redefining hospitality through organic architecture and soulful service.</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface uppercase tracking-widest mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Suites</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Dining</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Wellness</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface uppercase tracking-widest mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors font-body-md" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface uppercase tracking-widest mb-6">Newsletter</h4>
+<div class="flex gap-2">
+<input class="bg-surface/50 dark:bg-surface-dim/20 border border-outline-variant px-4 py-2 w-full focus:outline-none focus:border-primary font-body-md" placeholder="Email Address" type="email"/>
+<button class="bg-primary text-on-primary p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/30 text-center font-body-md text-on-surface-variant opacity-60">
+            © 2024 Papatantan Luxury Resorts. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Micro-interactions for hover states
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('luxury-shadow');
+            });
+        });
+
+        // Theme scroll interaction for AppBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-sm');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,126 @@
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[700px] flex items-end overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop"
+      alt="Luxury Dining Hero" class="w-full h-full object-cover" />
+    <div class="absolute inset-0"
+      style="background: linear-gradient(to bottom, rgba(29,27,32,0) 60%, rgba(29,27,32,0.9) 100%)"></div>
+  </div>
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-8 pb-24 text-center">
+    <span class="font-label-caps text-label-caps tracking-[0.3em] uppercase mb-4 block"
+      style="color:#c9a74d">Gastronomic Excellence</span>
+    <h1 class="font-display-luxury text-display-luxury text-white mb-6">Dining &amp; Gastronomy</h1>
+  </div>
+</section>
+
+<!-- Venues -->
+<div class="max-w-7xl mx-auto px-8 py-24 space-y-32">
+
+  <!-- The Obsidian Table -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+    <div class="order-2 md:order-1 space-y-8">
+      <div>
+        <span class="font-label-caps text-label-caps tracking-widest uppercase block mb-2" style="color:#765b00">Exquisite Fine Dining</span>
+        <h2 class="font-headline-lg text-4xl text-on-surface">The Obsidian Table</h2>
+      </div>
+      <p class="text-on-surface-variant font-body-md leading-relaxed">
+        An intimate culinary theater where the boundaries between chef and guest dissolve.
+        Experience a sensory journey through our avant-garde tasting menus, featuring rare
+        seasonal ingredients and innovative techniques that celebrate global flavors.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <span *ngFor="let t of ['Tasting Menu','Wine Pairing','Reservations Required']"
+          class="px-4 py-1 border border-outline text-label-caps text-on-surface-variant rounded-full">{{ t }}</span>
+      </div>
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined">schedule</span>
+        <span class="font-admin-data text-admin-data">Dinner: 18:30 – 22:30 | Closed Mondays</span>
+      </div>
+      <button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps uppercase tracking-widest hover:shadow-xl transition-all active:scale-95">
+        Reserve a Table
+      </button>
+    </div>
+    <div class="order-1 md:order-2">
+      <div class="aspect-[4/5] overflow-hidden rounded-xl shadow-2xl transition-transform duration-700 hover:scale-[1.02]">
+        <img src="https://images.unsplash.com/photo-1428515613728-6b4607e44363?w=800&auto=format&fit=crop"
+          alt="The Obsidian Table" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Terrace & Sea -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+    <div>
+      <div class="aspect-[4/5] overflow-hidden rounded-xl shadow-2xl transition-transform duration-700 hover:scale-[1.02]">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format&fit=crop"
+          alt="Terrace & Sea" class="w-full h-full object-cover" />
+      </div>
+    </div>
+    <div class="space-y-8">
+      <div>
+        <span class="font-label-caps text-label-caps tracking-widest uppercase block mb-2" style="color:#765b00">Al Fresco Mediterranean</span>
+        <h2 class="font-headline-lg text-4xl text-on-surface">Terrace &amp; Sea</h2>
+      </div>
+      <p class="text-on-surface-variant font-body-md leading-relaxed">
+        Bask in the Mediterranean sun or dine under the stars at our signature waterfront terrace.
+        Specializing in the morning's freshest catch and organic local produce, with panoramic ocean views.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <span *ngFor="let t of ['Ocean View','Breakfast','Seafood']"
+          class="px-4 py-1 border border-outline text-label-caps text-on-surface-variant rounded-full">{{ t }}</span>
+      </div>
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined">schedule</span>
+        <span class="font-admin-data text-admin-data">07:00 – 11:00 | 12:30 – 15:30 | 19:00 – 23:00</span>
+      </div>
+      <button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps uppercase tracking-widest hover:shadow-xl transition-all active:scale-95">
+        Reserve a Table
+      </button>
+    </div>
+  </section>
+
+  <!-- The Amber Bar -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+    <div class="order-2 md:order-1 space-y-8">
+      <div>
+        <span class="font-label-caps text-label-caps tracking-widest uppercase block mb-2" style="color:#765b00">Mixology &amp; Soul</span>
+        <h2 class="font-headline-lg text-4xl text-on-surface">The Amber Bar</h2>
+      </div>
+      <p class="text-on-surface-variant font-body-md leading-relaxed">
+        A sanctuary of warmth and sophisticated revelry. Rare spirits, hand-crafted botanical cocktails,
+        world-class wines, and nightly live jazz in a soulful amber-lit atmosphere.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <span *ngFor="let t of ['Craft Cocktails','Live Music','Private Events']"
+          class="px-4 py-1 border border-outline text-label-caps text-on-surface-variant rounded-full">{{ t }}</span>
+      </div>
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined">schedule</span>
+        <span class="font-admin-data text-admin-data">Daily: 17:00 – 01:00</span>
+      </div>
+      <button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps uppercase tracking-widest hover:shadow-xl transition-all active:scale-95">
+        Reserve a Table
+      </button>
+    </div>
+    <div class="order-1 md:order-2">
+      <div class="aspect-[4/5] overflow-hidden rounded-xl shadow-2xl transition-transform duration-700 hover:scale-[1.02]">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&auto=format&fit=crop"
+          alt="The Amber Bar" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CTA Banner -->
+<section class="bg-inverse-surface py-20 text-center">
+  <div class="max-w-4xl mx-auto px-8">
+    <h3 class="font-display-luxury text-4xl text-inverse-on-surface mb-6">Private Dining &amp; Events</h3>
+    <p class="text-outline-variant mb-10 font-body-md text-lg">
+      Host your most memorable moments in our exclusive private venues, tailored precisely
+      to your requirements by our dedicated events team.
+    </p>
+    <button class="px-12 py-4 border-2 border-primary text-primary hover:bg-primary hover:text-on-primary transition-all rounded-full font-label-caps text-label-caps uppercase tracking-widest">
+      Enquire Now
+    </button>
+  </div>
+</section>

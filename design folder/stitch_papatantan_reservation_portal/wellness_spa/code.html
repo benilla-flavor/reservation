@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wellness &amp; Spa | Papatantan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#c9a74d",
+                        "on-surface-variant": "#494551",
+                        "on-secondary-fixed": "#1f1635",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "on-secondary-container": "#645a7d",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-dim": "#ded8e0",
+                        "surface-container": "#f2ecf4",
+                        "on-primary-fixed": "#22005d",
+                        "on-primary-container": "#e0d2ff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "outline-variant": "#cbc4d2",
+                        "secondary": "#63597c",
+                        "surface-container-high": "#ece6ee",
+                        "error": "#ba1a1a",
+                        "primary": "#4f378a",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#6750a4",
+                        "inverse-primary": "#cfbcff",
+                        "background": "#fdf7ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fdf7ff",
+                        "inverse-surface": "#322f35",
+                        "surface-container-low": "#f8f2fa",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "tertiary-fixed": "#ffdf93",
+                        "surface": "#fdf7ff",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-fixed-dim": "#cfbcff",
+                        "outline": "#7a7582",
+                        "secondary-container": "#e1d4fd",
+                        "surface-variant": "#e6e0e9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#6750a4",
+                        "on-background": "#1d1b20",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#e9ddff",
+                        "on-tertiary-container": "#503d00",
+                        "on-surface": "#1d1b20",
+                        "tertiary": "#765b00",
+                        "on-primary-fixed-variant": "#4f378a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display-luxury": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "admin-data": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-luxury": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "admin-data": ["14px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, transparent 60%, #fdf7ff 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-10 py-6 max-w-[1440px] mx-auto">
+<div class="font-display-luxury text-display-luxury tracking-widest text-primary dark:text-inverse-primary">
+                Papatantan
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Suites</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Experience</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Dining</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Wellness</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Gallery</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">person</span>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-body-md text-body-md hover:opacity-80 transition-all duration-300">
+                    Book Now
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[85vh] overflow-hidden">
+<img alt="Luxury Wellness Center Interior" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjWv2G0XADYQpcZlGkpCRmvD5n4LfL-2Mv9IHityz5n-_MJVebN6YTEBNnXwlDNPlq0YynVGU-NRBhEhU5RxFP9yCZjd7us3A_kyMZocRF7LcmExRfk17elMYfPKoy-6jweCS3i7Z5qfaV5iWTcy0N0eNqVB_COAjvAv5_eUYyioijBhOkbcSeJCaz2CSVPrU-ZsOqz194hCWhQZ1SVuUptKf4Fh3hBuNhmXCL3Nl_k-gCKEIRCWFDwd1NBx5gvuym2vtbX-UXRObV"/>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+<span class="font-label-caps text-label-caps text-tertiary-container mb-4 tracking-[0.2em] uppercase">Holistic Restoration</span>
+<h1 class="font-display-luxury text-display-luxury text-white drop-shadow-lg">Wellness &amp; Spa</h1>
+</div>
+</header>
+<!-- Section 1: Amenities Icon Grid -->
+<section class="max-w-7xl mx-auto px-8 py-24">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">World-Class Sanctuary</h2>
+<div class="w-16 h-1 bg-tertiary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Thermal Pools -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="pool">pool</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Thermal Pools</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Three distinct temperatures designed to invigorate circulation and promote metabolic detoxification.</p>
+</div>
+<!-- Hammam -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="hot_tub">hot_tub</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Hammam</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">An authentic marble-clad ritual space offering traditional exfoliation and steam-based relaxation.</p>
+</div>
+<!-- Vitality Pool -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Vitality Pool</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hydro-massage stations and air loungers engineered to target key muscle groups for deep tension relief.</p>
+</div>
+<!-- Meditation Garden -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="potted_plant">potted_plant</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Meditation Garden</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A lush, outdoor sanctuary of native flora designed for silent reflection and sensory connection.</p>
+</div>
+<!-- Fitness Studio -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Fitness Studio</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">State-of-the-art equipment and personalized coaching programs tailored to your unique physiology.</p>
+</div>
+<!-- Yoga Pavilion -->
+<div class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl" data-icon="self_improvement">self_improvement</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-3">Yoga Pavilion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">An open-air timber space hosting daily sunrise Vinyasa and evening Yin yoga sessions.</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Signature Treatments -->
+<section class="bg-surface-container-highest/30 py-24">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Signature Treatments</h2>
+<p class="font-body-md text-on-surface-variant mt-2">Curated rituals combining ancient wisdom with modern dermatological science.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+<!-- Treatment 1 -->
+<div class="flex gap-8 group">
+<div class="flex-shrink-0 w-24 h-24 bg-surface rounded-full flex items-center justify-center shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="spa">spa</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-lg text-xl">The Obsidian Journey</h3>
+<span class="font-admin-data text-admin-data text-primary">$380 / 120 min</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A complete sensory ritual featuring warm basalt stone massage, full-body volcanic scrub, and deep aromatherapy infusion.</p>
+<a class="inline-flex items-center text-primary font-label-caps tracking-widest hover:gap-4 transition-all group-hover:underline" href="#">
+                            BOOK TREATMENT 
+                            <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Treatment 2 -->
+<div class="flex gap-8 group">
+<div class="flex-shrink-0 w-24 h-24 bg-surface rounded-full flex items-center justify-center shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="waves">waves</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-lg text-xl">Aegean Renewal</h3>
+<span class="font-admin-data text-admin-data text-primary">$280 / 90 min</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Inspired by the sea, this treatment uses magnesium-rich salts and algae wraps to revitalize skin texture and energy levels.</p>
+<a class="inline-flex items-center text-primary font-label-caps tracking-widest hover:gap-4 transition-all group-hover:underline" href="#">
+                            BOOK TREATMENT 
+                            <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Treatment 3 -->
+<div class="flex gap-8 group">
+<div class="flex-shrink-0 w-24 h-24 bg-surface rounded-full flex items-center justify-center shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="back_hand">back_hand</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-lg text-xl">Alpine Deep Tissue</h3>
+<span class="font-admin-data text-admin-data text-primary">$195 / 60 min</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Focused pressure techniques utilizing mountain-herb oils to release chronic tension and improve joint mobility.</p>
+<a class="inline-flex items-center text-primary font-label-caps tracking-widest hover:gap-4 transition-all group-hover:underline" href="#">
+                            BOOK TREATMENT 
+                            <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Treatment 4 -->
+<div class="flex gap-8 group">
+<div class="flex-shrink-0 w-24 h-24 bg-surface rounded-full flex items-center justify-center shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="face">face</span>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline-lg text-xl">Gold Radiance Facial</h3>
+<span class="font-admin-data text-admin-data text-primary">$240 / 75 min</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A brightening therapy using 24k gold leaf and collagen boosters to achieve an immediate, luminous glow and youthful contours.</p>
+<a class="inline-flex items-center text-primary font-label-caps tracking-widest hover:gap-4 transition-all group-hover:underline" href="#">
+                            BOOK TREATMENT 
+                            <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer CTA Banner -->
+<section class="w-full">
+<div class="bg-gradient-to-r from-primary to-primary-container py-24 px-8 text-center text-on-primary">
+<h2 class="font-display-luxury text-display-luxury mb-8">Begin Your Journey</h2>
+<button class="bg-white text-primary px-12 py-4 rounded-full font-label-caps tracking-widest hover:bg-surface-bright transition-all shadow-xl">
+                Contact Wellness Concierge
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-luxury text-headline-lg text-primary dark:text-inverse-primary mb-6">Papatantan</div>
+<p class="text-on-surface-variant font-body-md">Redefining luxury through organic modernism and holistic care.</p>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface mb-6 uppercase tracking-widest">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Suites</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Experience</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Dining</a></li>
+<li><a class="text-primary font-bold font-body-md" href="#">Wellness</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface mb-6 uppercase tracking-widest">Connect</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Press Kit</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Contact Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface mb-6 uppercase tracking-widest">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/30 text-center">
+<p class="text-on-surface-variant font-body-md text-sm">© 2024 Papatantan Luxury Resorts. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions for smooth icon scaling
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const icon = item.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.style.transform = 'scale(1.1)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                const icon = item.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.style.transform = 'scale(1)';
+                }
+            });
+        });
+    </script>
+</body></html>

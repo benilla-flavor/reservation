@@ -1,0 +1,11 @@
+In angular.json, find "styles" under "build" options and add Bootstrap:
+
+"styles": [
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "src/styles.css"
+],
+
+Then run:
+  npm install bootstrap
+
+That's it — no extra imports needed.

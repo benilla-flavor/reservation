@@ -1,0 +1,162 @@
+<div class="pt-32 pb-24 px-10 max-w-[1440px] mx-auto min-h-screen">
+
+  <!-- Breadcrumbs & Title -->
+  <div class="mb-12">
+    <nav class="flex items-center gap-2 mb-4 text-on-surface-variant opacity-70">
+      <a [routerLink]="['/']" class="hover:text-primary transition-colors font-label-caps text-label-caps cursor-pointer">Home</a>
+      <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
+      <span class="font-label-caps text-label-caps text-primary">Rooms</span>
+    </nav>
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div>
+        <h1 class="font-display-luxury text-display-luxury text-on-surface">Curated Sanctuaries</h1>
+        <p class="text-on-surface-variant max-w-2xl mt-3 font-body-md leading-relaxed">
+          Masterfully designed spaces where organic textures meet refined modernism.
+        </p>
+      </div>
+      <!-- Sort -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Sort by</span>
+        <select (change)="onSortChange($any($event.target).value)"
+          class="border border-outline-variant rounded-lg px-4 py-2 text-sm bg-surface focus:ring-1 focus:ring-primary focus:outline-none font-body-md text-on-surface">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="guests">Most Guests</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-12">
+
+    <!-- Sidebar Filters -->
+    <aside class="w-full md:w-64 flex-shrink-0">
+      <div class="sticky top-32 space-y-10">
+
+        <!-- Price Range -->
+        <section>
+          <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-4">Price Range</h3>
+          <input type="range" min="200" max="2000" step="50"
+            [value]="maxPrice"
+            (input)="onPriceChange($event)"
+            class="w-full accent-primary h-1.5 rounded-lg appearance-none cursor-pointer" />
+          <div class="flex justify-between font-admin-data text-admin-data text-on-surface-variant mt-2">
+            <span>$200</span>
+            <span class="text-primary font-bold">${{ maxPrice }}</span>
+          </div>
+        </section>
+
+        <!-- Room Type -->
+        <section>
+          <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-4">Room Type</h3>
+          <div class="space-y-3">
+            <label *ngFor="let t of roomTypeFilters" class="flex items-center gap-3 group cursor-pointer">
+              <input type="checkbox"
+                [checked]="isTypeSelected(t.ids)"
+                (change)="toggleType(t.ids)"
+                class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" />
+              <span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">{{ t.label }}</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Amenities -->
+        <section>
+          <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-4">Amenities</h3>
+          <div class="space-y-3">
+            <label *ngFor="let a of amenityFilters" class="flex items-center gap-3 group cursor-pointer">
+              <input type="checkbox"
+                [checked]="selectedAmenities.includes(a.icon)"
+                (change)="toggleAmenity(a.icon)"
+                class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" />
+              <span class="text-on-surface-variant group-hover:text-on-surface transition-colors font-body-md">{{ a.label }}</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Reset -->
+        <button *ngIf="selectedAmenities.length > 0 || selectedTypes.length > 0 || maxPrice < 2000"
+          (click)="maxPrice=2000; selectedAmenities=[]; selectedTypes=[]; applyFilters()"
+          class="w-full py-2 border border-outline-variant rounded-lg text-sm text-on-surface-variant hover:border-error hover:text-error transition-colors font-body-md">
+          Clear Filters
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- Room Grid -->
+    <div class="flex-1">
+
+      <!-- Results count -->
+      <p class="text-sm text-on-surface-variant font-body-md mb-6">
+        Showing <span class="font-bold text-on-surface">{{ filteredRooms.length }}</span> of {{ allRooms.length }} suites
+      </p>
+
+      <!-- Empty state -->
+      <div *ngIf="filteredRooms.length === 0"
+        class="flex flex-col items-center justify-center py-24 text-center rounded-3xl border-2 border-dashed border-outline-variant">
+        <span class="material-symbols-outlined text-5xl text-outline-variant mb-4">search_off</span>
+        <h3 class="font-headline-lg text-xl text-on-surface mb-2">No suites match your filters</h3>
+        <p class="text-on-surface-variant font-body-md mb-6">Try adjusting your price range or removing some filters.</p>
+        <button (click)="maxPrice=2000; selectedAmenities=[]; selectedTypes=[]; applyFilters()"
+          class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:opacity-90 transition-all">
+          Clear All Filters
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div *ngFor="let room of filteredRooms"
+          class="group relative bg-surface-container-lowest overflow-hidden transition-all duration-500 border-b-4 border-transparent hover:border-luxury-gold cursor-pointer rounded-2xl"
+          style="box-shadow: 0 20px 40px rgba(26,26,26,0.04)"
+          (click)="bookRoom(room.id)">
+
+          <!-- Image -->
+          <div class="aspect-[4/3] overflow-hidden">
+            <img [src]="room.images[0]" [alt]="room.name"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy" />
+          </div>
+
+          <!-- Info -->
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="font-headline-lg text-xl text-on-surface group-hover:text-primary transition-colors">{{ room.name }}</h3>
+                <div class="flex items-center gap-4 mt-2 text-on-surface-variant opacity-80">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined" style="font-size:18px">group</span>
+                    <span class="font-admin-data text-admin-data">{{ room.maxAdults + room.maxChildren }} Guests</span>
+                  </div>
+                  <div class="flex items-center gap-1.5" *ngIf="room.sqft">
+                    <span class="material-symbols-outlined" style="font-size:18px">square_foot</span>
+                    <span class="font-admin-data text-admin-data">{{ room.sqft }} m²</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="font-display-luxury text-2xl text-primary">${{ room.basePrice }}</span>
+                <span class="block font-label-caps text-[10px] opacity-60 uppercase tracking-wider">per night</span>
+              </div>
+            </div>
+
+            <!-- Amenity chips -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span *ngFor="let amenity of room.amenities.slice(0, 3)"
+                class="bg-surface-variant/40 px-3 py-1 rounded-full text-[11px] font-admin-data text-on-surface-variant flex items-center gap-1.5">
+                <span class="material-symbols-outlined" style="font-size:14px">{{ amenity }}</span>
+                {{ amenity | titlecase }}
+              </span>
+            </div>
+
+            <button
+              class="w-full bg-on-surface text-surface py-4 rounded-xl font-label-caps text-label-caps group-hover:bg-primary transition-colors duration-300">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

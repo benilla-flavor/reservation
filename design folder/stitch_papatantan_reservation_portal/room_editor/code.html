@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#494551",
+                        "inverse-primary": "#cfbcff",
+                        "surface": "#fdf7ff",
+                        "on-surface": "#1d1b20",
+                        "on-primary-container": "#e0d2ff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-background": "#1d1b20",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "primary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9",
+                        "secondary-container": "#e1d4fd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#503d00",
+                        "background": "#fdf7ff",
+                        "secondary-fixed": "#e9ddff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-container-high": "#ece6ee",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-container": "#f2ecf4",
+                        "outline": "#7a7582",
+                        "inverse-surface": "#322f35",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#ded8e0",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container-low": "#f8f2fa",
+                        "secondary": "#63597c",
+                        "primary": "#4f378a",
+                        "tertiary-container": "#c9a74d",
+                        "on-secondary-container": "#645a7d",
+                        "surface-bright": "#fdf7ff",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#cbc4d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#765b00",
+                        "surface-tint": "#6750a4",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-primary-fixed": "#22005d",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#cfbcff",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary-container": "#6750a4",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "admin-data": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-luxury": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6750a4 !important;
+            box-shadow: 0 0 0 1px #6750a4 !important;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8f2fa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbc4d2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7a7582;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Admin Side Bar -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-40">
+<div class="px-4 py-6">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Admin Portal</h1>
+<p class="font-admin-data text-admin-data text-on-surface-variant">Operational Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-admin-data text-admin-data">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-admin-data text-admin-data">Reservations</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="bed" style="font-variation-settings: 'FILL' 1;">bed</span>
+<span class="font-admin-data text-admin-data">Room Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-admin-data text-admin-data">Guest Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+<span class="font-admin-data text-admin-data">Housekeeping</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-admin-data text-admin-data">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-admin-data text-admin-data">Settings</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">AD</div>
+<div class="flex flex-col">
+<span class="font-admin-data text-admin-data text-on-surface">Admin User</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Manager</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen p-8 bg-surface">
+<header class="mb-8 flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-[12px] font-admin-data">Inventory</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-[12px] font-admin-data font-bold text-primary">Room Editor</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Add New Room</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-lg border border-outline text-on-surface font-admin-data hover:bg-surface-variant transition-all">
+                    Discard
+                </button>
+<button class="px-6 py-2.5 rounded-lg bg-slate-900 text-white font-admin-data hover:opacity-90 transition-all shadow-md">
+                    Save Changes
+                </button>
+</div>
+</header>
+<!-- Form Layout: Bento Style Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Core Details -->
+<div class="col-span-8 space-y-6">
+<!-- Room Basics -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">General Information</h3>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Room Number</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data" placeholder="e.g. 402" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Floor</label>
+<select class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data">
+<option>Ground Floor</option>
+<option>1st Floor</option>
+<option>2nd Floor</option>
+<option>3rd Floor</option>
+<option>Penthouse</option>
+</select>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Room Type</label>
+<select class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data">
+<option>Deluxe King Suite</option>
+<option>Ocean View Villa</option>
+<option>Garden Sanctuary</option>
+<option>Presidential Suite</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Description -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Marketing Description</h3>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Internal Notes &amp; Public Description</label>
+<textarea class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data resize-none" placeholder="Describe the room's unique features, view, and layout..." rows="6"></textarea>
+</div>
+</section>
+<!-- Amenities Grid -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs">Room Amenities</h3>
+<span class="text-[10px] text-primary font-bold bg-primary-fixed px-2 py-1 rounded">8 Selected</span>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<!-- Amenity Toggle -->
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="wifi">wifi</span>
+<span class="text-[11px] font-admin-data">High-speed WiFi</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="ac_unit">ac_unit</span>
+<span class="text-[11px] font-admin-data">Climate Control</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="minibar">mintmark</span>
+<span class="text-[11px] font-admin-data">Stocked Minibar</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="bathtub">bathtub</span>
+<span class="text-[11px] font-admin-data">Luxury Tub</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="tv">tv</span>
+<span class="text-[11px] font-admin-data">Smart TV</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="balcony">balcony</span>
+<span class="text-[11px] font-admin-data">Private Balcony</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="coffee_maker">coffee_maker</span>
+<span class="text-[11px] font-admin-data">Nespresso</span>
+</label>
+<label class="flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all group has-[:checked]:bg-secondary-container has-[:checked]:border-secondary">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-on-surface-variant group-has-[:checked]:text-primary" data-icon="lock">lock</span>
+<span class="text-[11px] font-admin-data">Electronic Safe</span>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Capacity & Images -->
+<div class="col-span-4 space-y-6">
+<!-- Pricing & Capacity -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Policy &amp; Rates</h3>
+<div class="space-y-5">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Base Rate (Per Night)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">$</span>
+<input class="w-full pl-8 pr-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Max Adults</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data" type="number" value="2"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant">Max Children</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data" type="number" value="1"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Media Upload -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Room Gallery</h3>
+<div class="space-y-4">
+<!-- Preview Card -->
+<div class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional, bright photograph of a luxury hotel suite featuring a king-sized bed with crisp white linens, dark wood furniture, and a large window overlooking a serene coastal landscape. The lighting is soft and natural, emphasizing the modern organic aesthetic with high-end textures and spacious layout. The mood is calm and executive-level hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLinOGp4cdMwE6rmIkMlAcn0bJeNi9NPPzrW2V9vzc7aX3R_Ua_KREjlpOqO-_KOYgyds48iNnLlH0rzjARHWE1FzIsPnVHdf3eqiZfrnsE4VeFSQ5rU5tHJYhCsLf_UeHUFGn7YzDQBAQA82xO_BJwnv1QUyLGVBNM3wIVa6Kpvs3aGFG4x8GufB-bqQTwbAToxdhNBLRWfMlXWmdWKTc5sRpnh2lAqvLSnyJIcl7Ff2INvsP_8KxGmznlS4tkRgIEVO6YHQkXiaP"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40"><span class="material-symbols-outlined">visibility</span></button>
+<button class="p-2 bg-error/80 backdrop-blur-md rounded-full text-white hover:bg-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+<div class="absolute top-2 left-2 px-2 py-1 bg-primary text-white text-[10px] font-bold rounded">Primary</div>
+</div>
+<!-- Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center text-center gap-2 hover:bg-surface transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<div>
+<p class="text-admin-data font-admin-data text-on-surface">Click to upload or drag &amp; drop</p>
+<p class="text-[11px] text-on-surface-variant">SVG, PNG, JPG (max. 800x400px)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Room Status -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<h3 class="font-admin-data text-admin-data text-on-surface uppercase tracking-widest text-xs mb-4">Availability</h3>
+<div class="flex items-center justify-between p-3 bg-surface-variant/30 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-admin-data text-admin-data">Active in Inventory</span>
+</div>
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-primary">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer class="ml-72 bg-surface-container-highest border-t border-outline-variant p-6">
+<div class="max-w-7xl mx-auto flex justify-between items-center">
+<p class="font-admin-data text-[12px] text-on-surface-variant">© 2024 Papatantan Luxury Resorts • Admin System v4.2.0</p>
+<div class="flex gap-6 text-[12px] font-admin-data text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for form inputs
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Simple toggle for checkboxes logic (visual)
+        const checkLabels = document.querySelectorAll('label.cursor-pointer');
+        checkLabels.forEach(label => {
+            label.addEventListener('click', () => {
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                // State is handled by CSS :checked
+            });
+        });
+    </script>
+</body></html>

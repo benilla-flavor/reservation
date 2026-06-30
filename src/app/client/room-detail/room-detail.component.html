@@ -1,0 +1,221 @@
+<div *ngIf="room; else notFound" class="pb-24">
+
+  <!-- Back nav — sits below fixed 80px navbar -->
+  <div class="max-w-[1440px] mx-auto px-10 pt-24 mb-8">
+    <a [routerLink]="['/rooms']"
+       class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors group cursor-pointer">
+      <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+      <span class="font-label-caps">Back to Rooms</span>
+    </a>
+  </div>
+
+  <!-- Gallery — full width, fixed 716px height matching design -->
+  <section class="w-full mb-16 px-10">
+    <div class="grid grid-cols-12 gap-4 max-w-[1440px] mx-auto" style="height:716px">
+      <!-- Main large image -->
+      <div class="col-span-8 overflow-hidden rounded-xl">
+        <img [src]="room.images[0]" [alt]="room.name"
+          class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+      </div>
+      <!-- Two stacked thumbnails -->
+      <div class="col-span-4 flex flex-col gap-4">
+        <div class="flex-1 overflow-hidden rounded-xl">
+          <img [src]="room.images[0]" [alt]="room.name"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+        </div>
+        <div class="flex-1 overflow-hidden rounded-xl">
+          <img [src]="room.images[0]" [alt]="room.name"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Grid — starts BELOW gallery -->
+  <div class="max-w-[1440px] mx-auto px-10 grid grid-cols-12 gap-16">
+
+    <!-- Left: Description & Amenities (col 8) -->
+    <div class="col-span-8">
+      <div class="mb-12">
+        <h1 class="font-display-luxury text-display-luxury text-on-surface mb-6">{{ room.name }}</h1>
+        <div class="flex items-center gap-3 mb-8 flex-wrap">
+          <span *ngIf="room.sqft"
+            class="bg-surface-container-high px-4 py-1 rounded-full font-label-caps text-on-surface-variant">{{ room.sqft }} m²</span>
+          <span class="bg-surface-container-high px-4 py-1 rounded-full font-label-caps text-on-surface-variant">
+            Max {{ room.maxAdults }} Adults
+          </span>
+          <span *ngIf="room.maxChildren > 0"
+            class="bg-surface-container-high px-4 py-1 rounded-full font-label-caps text-on-surface-variant">
+            {{ room.maxChildren }} Children
+          </span>
+        </div>
+        <p class="font-body-md text-lg text-on-surface-variant leading-relaxed">{{ room.description }}</p>
+      </div>
+
+      <!-- Amenities -->
+      <div class="border-t border-outline-variant pt-12">
+        <h2 class="font-headline-lg text-2xl mb-8 text-on-surface">Suite Amenities</h2>
+        <div class="grid grid-cols-2 gap-y-6 gap-x-12">
+          <div *ngFor="let amenity of room.amenities"
+            class="flex items-center gap-4 py-2 group cursor-default">
+            <span class="material-symbols-outlined text-primary transition-transform group-hover:scale-110"
+              style="font-variation-settings:'wght' 200">{{ amenity }}</span>
+            <span class="font-body-md text-on-surface">{{ amenity | titlecase }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Breakdown -->
+      <div class="mt-16 bg-surface-container-lowest rounded-2xl p-10 border border-outline-variant/30">
+        <h3 class="font-headline-lg text-2xl mb-6 text-on-surface">Pricing Breakdown</h3>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center py-2">
+            <span class="text-on-surface-variant font-body-md">
+              ${{ room.basePrice }} × {{ nights }} {{ nights === 1 ? 'Night' : 'Nights' }}
+            </span>
+            <span class="font-admin-data text-on-surface">${{ nightlyTotal | number:'1.2-2' }}</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="text-on-surface-variant font-body-md">Resort Experience Fee</span>
+            <span class="font-admin-data text-on-surface">${{ resortFee }}.00</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="text-on-surface-variant font-body-md">Taxes &amp; Surcharges (14%)</span>
+            <span class="font-admin-data text-on-surface">${{ taxes | number:'1.2-2' }}</span>
+          </div>
+          <div class="border-t border-outline-variant pt-4 flex justify-between items-center">
+            <span class="font-headline-lg text-2xl text-on-surface">Estimated Total</span>
+            <span class="font-admin-data text-2xl text-primary font-bold">${{ grandTotal | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Booking Sidebar (col 4) — sticky WITHIN its column, starts at top of content grid -->
+    <div class="col-span-4">
+      <div class="sticky" style="top:100px">
+
+        <!-- Booking card -->
+        <div class="bg-surface-container-lowest shadow-xl rounded-2xl p-8 border border-surface-variant overflow-hidden relative">
+          <div class="absolute inset-0 pointer-events-none"
+               style="background:linear-gradient(135deg,rgba(79,55,138,0.04),transparent)"></div>
+          <div class="relative z-10">
+
+            <!-- Price per night -->
+            <div class="flex justify-between items-baseline mb-8">
+              <h4 class="font-headline-lg text-3xl text-on-surface">${{ room.basePrice }}</h4>
+              <span class="text-on-surface-variant font-label-caps">/ night</span>
+            </div>
+
+            <!-- Date pickers -->
+            <div class="border border-outline-variant rounded-xl overflow-hidden mb-4">
+              <div class="flex border-b border-outline-variant">
+                <div class="flex-1 p-4 border-r border-outline-variant hover:bg-surface-container-low transition-colors">
+                  <label class="block font-label-caps text-[10px] text-on-surface-variant mb-1 uppercase">Check-In</label>
+                  <input type="date" [(ngModel)]="checkIn" [min]="today" (change)="onCheckInChange()"
+                    class="font-admin-data text-sm bg-transparent border-none p-0 focus:ring-0 w-full text-on-surface cursor-pointer" />
+                </div>
+                <div class="flex-1 p-4 hover:bg-surface-container-low transition-colors">
+                  <label class="block font-label-caps text-[10px] text-on-surface-variant mb-1 uppercase">Check-Out</label>
+                  <input type="date" [(ngModel)]="checkOut" [min]="minCheckout"
+                    class="font-admin-data text-sm bg-transparent border-none p-0 focus:ring-0 w-full text-on-surface cursor-pointer" />
+                </div>
+              </div>
+
+              <!-- Adults stepper -->
+              <div class="p-4 border-b border-outline-variant">
+                <label class="block font-label-caps text-[10px] text-on-surface-variant mb-2 uppercase">Adults</label>
+                <div class="flex items-center gap-3">
+                  <button (click)="decrementAdults()" [disabled]="adults <= 1"
+                    class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40">
+                    <span class="material-symbols-outlined text-base">remove</span>
+                  </button>
+                  <span class="font-admin-data text-sm font-bold w-5 text-center">{{ adults }}</span>
+                  <button (click)="incrementAdults()" [disabled]="adults >= room.maxAdults"
+                    class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40">
+                    <span class="material-symbols-outlined text-base">add</span>
+                  </button>
+                  <span class="text-xs text-on-surface-variant ml-1">max {{ room.maxAdults }}</span>
+                </div>
+              </div>
+
+              <!-- Children stepper (only shown if room allows children) -->
+              <div class="p-4" *ngIf="room.maxChildren > 0">
+                <label class="block font-label-caps text-[10px] text-on-surface-variant mb-2 uppercase">Children</label>
+                <div class="flex items-center gap-3">
+                  <button (click)="decrementChildren()" [disabled]="children <= 0"
+                    class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40">
+                    <span class="material-symbols-outlined text-base">remove</span>
+                  </button>
+                  <span class="font-admin-data text-sm font-bold w-5 text-center">{{ children }}</span>
+                  <button (click)="incrementChildren()" [disabled]="children >= room.maxChildren"
+                    class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40">
+                    <span class="material-symbols-outlined text-base">add</span>
+                  </button>
+                  <span class="text-xs text-on-surface-variant ml-1">max {{ room.maxChildren }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cost summary -->
+            <div class="space-y-3 mb-6 text-on-surface-variant font-body-md text-sm">
+              <div class="flex justify-between">
+                <span>${{ room.basePrice }} × {{ nights }} {{ nights === 1 ? 'night' : 'nights' }}</span>
+                <span class="font-medium text-on-surface">${{ nightlyTotal | number:'1.2-2' }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Resort fee</span>
+                <span class="font-medium text-on-surface">${{ resortFee }}.00</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Taxes (14%)</span>
+                <span class="font-medium text-on-surface">${{ taxes | number:'1.2-2' }}</span>
+              </div>
+              <div class="flex justify-between pt-3 border-t border-outline-variant font-bold text-on-surface text-base">
+                <span>Total</span>
+                <span class="text-primary">${{ grandTotal | number:'1.2-2' }}</span>
+              </div>
+            </div>
+
+            <!-- CTA button -->
+            <button (click)="confirmReservation()" [disabled]="!canBook"
+              [class]="canBook
+                ? 'w-full bg-primary text-on-primary py-5 rounded-xl font-label-caps text-label-caps tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-lg cursor-pointer'
+                : 'w-full bg-surface-variant text-on-surface-variant py-5 rounded-xl font-label-caps text-label-caps tracking-widest opacity-60 cursor-not-allowed'">
+              {{ canBook ? 'Confirm Reservation' : 'Select Dates First' }}
+            </button>
+            <p class="text-center text-xs text-on-surface-variant mt-3 font-body-md italic">
+              You won't be charged yet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Price Match widget -->
+        <div class="mt-8 p-6 bg-secondary-container/30 rounded-2xl border border-secondary-container">
+          <div class="flex items-start gap-4">
+            <span class="material-symbols-outlined text-secondary"
+              style="font-variation-settings:'FILL' 1">verified</span>
+            <div>
+              <h5 class="font-bold text-on-secondary-container mb-1">Price Match Guarantee</h5>
+              <p class="text-sm text-on-secondary-container/80 font-body-md">
+                Found a better rate? We'll match it and include a complimentary spa credit.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end sticky wrapper -->
+    </div>
+
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="flex items-center justify-center min-h-screen">
+    <div class="text-center">
+      <span class="material-symbols-outlined text-6xl text-outline">search_off</span>
+      <h2 class="font-display-luxury text-3xl mt-4 text-on-surface">Room not found</h2>
+      <a [routerLink]="['/rooms']" class="text-primary hover:underline mt-4 block font-body-md">Browse all rooms</a>
+    </div>
+  </div>
+</ng-template>

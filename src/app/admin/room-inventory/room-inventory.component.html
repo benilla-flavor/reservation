@@ -1,0 +1,97 @@
+<div class="min-h-screen p-8">
+
+  <!-- Header -->
+  <header class="flex justify-between items-end mb-8">
+    <div>
+      <h2 class="font-headline-lg text-2xl text-on-surface mb-1">Room Inventory</h2>
+      <div class="flex items-center gap-4 text-on-surface-variant text-sm">
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> 42 Available</span>
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span> 118 Occupied</span>
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> 4 Maintenance</span>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+        <input class="bg-surface-container h-10 pl-10 pr-4 rounded-lg border border-outline-variant text-admin-data w-64 focus:ring-2 focus:ring-primary focus:outline-none"
+          placeholder="Search rooms..." type="text" />
+      </div>
+      <button (click)="addRoom()"
+        class="bg-primary text-on-primary px-6 h-10 rounded-lg text-admin-data font-bold flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer">
+        <span class="material-symbols-outlined text-lg">add</span>
+        New Room
+      </button>
+    </div>
+  </header>
+
+  <!-- Filter Bar -->
+  <section class="flex justify-between items-center mb-6 bg-surface-container-lowest p-3 rounded-xl border border-outline-variant">
+    <div class="flex gap-2">
+      <button class="px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-md text-sm font-medium">All Rooms</button>
+      <button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Suites</button>
+      <button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Deluxe</button>
+      <button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Standard</button>
+    </div>
+    <div class="flex items-center border border-outline-variant rounded-lg overflow-hidden">
+      <button class="p-2 bg-surface-container-high text-primary border-r border-outline-variant">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <button class="p-2 hover:bg-surface-container-high text-outline">
+        <span class="material-symbols-outlined">table_chart</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+    <div *ngFor="let room of rooms"
+      class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-colors">
+      <div class="p-4 border-b border-outline-variant flex justify-between items-start">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">{{ room.name }}</span>
+          <h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room {{ parseInt(room.id) * 100 + 2 }}</h3>
+          <p class="text-xs text-on-surface-variant mt-1">{{ room.name }}</p>
+        </div>
+        <span [class]="'px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ' + statusBadge(room.status)">
+          {{ room.status | titlecase }}
+        </span>
+      </div>
+
+      <div class="aspect-video overflow-hidden">
+        <img [src]="room.images[0]" [alt]="room.name" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-4 bg-surface-container-low/30">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-primary text-lg">group</span>
+          <span class="text-sm">Max {{ room.maxAdults + room.maxChildren }} Guests</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-luxury-gold text-lg">payments</span>
+          <span class="text-sm font-bold text-primary">${{ room.basePrice }}/night</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-surface-container-lowest flex gap-2">
+        <button (click)="editRoom(room.id)"
+          class="flex-1 py-2 rounded-md bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-colors cursor-pointer">
+          Edit
+        </button>
+        <button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-lg">block</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Add New Card -->
+    <button (click)="addRoom()"
+      class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-8 text-on-surface-variant hover:border-primary hover:text-primary hover:bg-surface-container-lowest transition-all group min-h-[250px] cursor-pointer">
+      <div class="w-12 h-12 rounded-full border-2 border-dashed border-current flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+        <span class="material-symbols-outlined text-3xl">add</span>
+      </div>
+      <p class="font-bold">Add New Room</p>
+      <p class="text-xs opacity-60">Expand inventory</p>
+    </button>
+  </div>
+</div>

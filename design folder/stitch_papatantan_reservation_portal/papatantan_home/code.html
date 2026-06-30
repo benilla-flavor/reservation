@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Papatantan Reservation Portal</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#171c1f",
+                    "surface-container": "#e5eeff",
+                    "tertiary-fixed-dim": "#c3c7cb",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#725c00",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "inverse-primary": "#bec6e0",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed": "#ffe081",
+                    "tertiary": "#000000",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-fixed": "#231b00",
+                    "background": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "outline": "#76777d",
+                    "surface-container-highest": "#d3e4fe",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#808488",
+                    "on-secondary-fixed-variant": "#564500",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#c6c6cd",
+                    "primary": "#000000",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#45464d",
+                    "secondary-container": "#fdd755",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "on-background": "#0b1c30",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#213145",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#735d00",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-fixed": "#171c1f",
+                    "secondary-fixed-dim": "#e8c344",
+                    "primary-fixed-dim": "#bec6e0",
+                    "tertiary-fixed": "#dfe3e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Inter", "sans-serif"
+                    ],
+                    "label-md": [
+                            "Inter", "sans-serif"
+                    ],
+                    "caption": [
+                            "Inter", "sans-serif"
+                    ],
+                    "title-lg": [
+                            "Inter", "sans-serif"
+                    ],
+                    "headline-lg": [
+                            "Inter", "sans-serif"
+                    ],
+                    "display-lg": [
+                            "Inter", "sans-serif"
+                    ],
+                    "body-md": [
+                            "Inter", "sans-serif"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter", "sans-serif"
+                    ],
+                    "body-lg": [
+                            "Inter", "sans-serif"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-sans antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-20 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-lg max-w-container-max mx-auto h-full">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary flex items-center gap-sm" href="#">
+                Papatantan
+            </a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300 py-2" href="#">
+                    Destinations
+                </a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300 py-2" href="#">
+                    Experiences
+                </a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300 py-2" href="#">
+                    Reservations
+                </a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300 py-2" href="#">
+                    About Us
+                </a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<button class="hidden md:block text-label-md font-label-md text-primary bg-transparent hover:bg-surface-variant px-md py-sm rounded-DEFAULT transition-colors">
+                    Sign In
+                </button>
+<button class="text-label-md font-label-md bg-primary text-on-primary px-lg py-[12px] rounded-DEFAULT hover:opacity-90 transition-opacity">
+                    Book Now
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content: Hero Section -->
+<main class="flex-grow flex items-center justify-center relative relative min-h-[calc(100vh-80px)] overflow-hidden">
+<!-- Subtle Hero Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvEs5kgBfcJ1rmNxYzE8wmxOkLUFGwVQQAkGFDeyf4ygB3vVlUbzI5ohYtEQxjggvvD-OYxcyO5mFVGTzIJfy80jcPqb9pLu9127s2auY0AI7Ad3UdTeDpujzv3Ruz_ZaarNlui4DwZx4V5VPy6fPdoE6aYEJR5NtcLgyY-n17nBssffcAsULLDTJy5aKc_LOwl7U7Mjow4aVrlLGj_cF0rDOVFkYkzCkebPVwtARwMb9xN_lvaZMUi6SmPIWWPJyXA8t4ldoZaztv"/>
+<!-- Light overlay to ensure sophisticated airy feel and text contrast -->
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-[2px]"></div>
+</div>
+<!-- Centered Content -->
+<div class="relative z-10 flex flex-col items-center justify-center text-center max-w-3xl px-margin-mobile md:px-lg mx-auto py-xl">
+<h1 class="text-display-lg font-display-lg text-primary mb-md tracking-tight">
+                Welcome to Papatantan Reservation Portal
+            </h1>
+<p class="text-headline-md font-headline-md text-on-surface-variant mb-xl max-w-2xl font-normal">
+                Manage your hotel reservations with ease
+            </p>
+<!-- Call to Actions -->
+<div class="flex flex-col sm:flex-row items-center gap-md sm:gap-lg">
+<button class="w-full sm:w-auto text-body-md font-body-md font-semibold bg-primary text-on-primary px-[24px] py-[16px] rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    Create New Reservation
+                </button>
+<button class="w-full sm:w-auto text-body-md font-body-md font-semibold bg-transparent border border-outline text-primary px-[24px] py-[16px] rounded-DEFAULT hover:border-primary hover:bg-surface-variant/50 transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+                    View Reservation List
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-primary-container text-on-primary-container mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-lg max-w-container-max mx-auto gap-lg">
+<!-- Brand & Copyright -->
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="text-title-lg font-title-lg font-bold text-on-primary-container">
+                    Papatantan
+                </span>
+<span class="text-caption font-caption text-on-primary-container opacity-80">
+                    © 2024 Papatantan Luxury Resorts. All rights reserved.
+                </span>
+</div>
+<!-- Links -->
+<nav class="flex flex-wrap justify-center gap-md md:gap-lg">
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Privacy Policy</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Terms of Service</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Sustainability</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Careers</a>
+<a class="text-body-md font-body-md text-on-primary-container opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-opacity" href="#">Press</a>
+</nav>
+</div>
+</footer>
+</body></html>

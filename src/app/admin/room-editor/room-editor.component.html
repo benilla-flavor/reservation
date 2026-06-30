@@ -1,0 +1,204 @@
+<div class="min-h-screen p-8 bg-surface">
+
+  <!-- Success banner -->
+  <div *ngIf="saveSuccess"
+    class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface px-8 py-4 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300">
+    <span class="material-symbols-outlined text-green-400">check_circle</span>
+    <span class="font-admin-data font-bold">Room saved successfully!</span>
+  </div>
+
+  <!-- Header -->
+  <header class="mb-8 flex justify-between items-end">
+    <div>
+      <nav class="flex items-center gap-2 text-on-surface-variant mb-2">
+        <a [routerLink]="['/admin/rooms']"
+          class="text-[12px] font-admin-data hover:text-primary cursor-pointer">Inventory</a>
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+        <span class="text-[12px] font-admin-data font-bold text-primary">
+          {{ isEdit ? 'Edit Room' : 'Add New Room' }}
+        </span>
+      </nav>
+      <h2 class="font-headline-lg text-2xl text-on-surface">
+        {{ isEdit ? 'Edit Room' : 'Add New Room' }}
+      </h2>
+    </div>
+    <div class="flex gap-3">
+      <button (click)="discard()" type="button"
+        class="px-6 py-2.5 rounded-lg border border-outline text-on-surface font-admin-data hover:bg-surface-variant transition-all cursor-pointer">
+        Discard
+      </button>
+      <button (click)="save()" type="button"
+        [disabled]="saveSuccess"
+        class="px-6 py-2.5 rounded-lg bg-on-surface text-surface font-admin-data hover:opacity-90 transition-all shadow-md cursor-pointer disabled:opacity-60">
+        {{ saveSuccess ? 'Saved ✓' : 'Save Changes' }}
+      </button>
+    </div>
+  </header>
+
+  <form [formGroup]="roomForm" class="grid grid-cols-12 gap-6">
+
+    <!-- ── Left Column ── -->
+    <div class="col-span-8 space-y-6">
+
+      <!-- General Info -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">General Information</h3>
+        <div class="grid grid-cols-2 gap-6">
+
+          <div class="space-y-2">
+            <label class="block font-label-caps text-label-caps text-on-surface-variant">Room Number *</label>
+            <input formControlName="roomNumber" type="text" placeholder="e.g. 402"
+              class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none"
+              [class.border-error]="roomForm.get('roomNumber')?.invalid && roomForm.get('roomNumber')?.touched" />
+            <p *ngIf="roomForm.get('roomNumber')?.invalid && roomForm.get('roomNumber')?.touched"
+              class="text-error text-xs">Room number is required.</p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block font-label-caps text-label-caps text-on-surface-variant">Floor</label>
+            <select formControlName="floor"
+              class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none">
+              <option *ngFor="let f of floorOptions">{{ f }}</option>
+            </select>
+          </div>
+
+          <div class="space-y-2 col-span-2">
+            <label class="block font-label-caps text-label-caps text-on-surface-variant">Room Type *</label>
+            <select formControlName="roomType"
+              class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none">
+              <option *ngFor="let t of roomTypeOptions">{{ t }}</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Marketing Description</h3>
+        <textarea formControlName="description" rows="5"
+          placeholder="Describe the room's unique features, view, and layout..."
+          class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data resize-none focus:ring-1 focus:ring-primary focus:outline-none">
+        </textarea>
+      </section>
+
+      <!-- Amenities -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs">Room Amenities</h3>
+          <span class="text-[10px] text-primary font-bold bg-primary-fixed px-2 py-1 rounded">
+            {{ selectedCount }} Selected
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-3">
+          <label *ngFor="let a of amenityOptions"
+            (click)="toggleAmenity(a.icon)"
+            [class]="isSelected(a.icon)
+              ? 'flex flex-col items-center gap-2 p-4 rounded-lg border border-secondary bg-secondary-container cursor-pointer select-none'
+              : 'flex flex-col items-center gap-2 p-4 rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container transition-all select-none'">
+            <span [class]="isSelected(a.icon) ? 'material-symbols-outlined text-primary' : 'material-symbols-outlined text-on-surface-variant'">
+              {{ a.icon }}
+            </span>
+            <span class="text-[11px] font-admin-data text-center leading-tight">{{ a.label }}</span>
+          </label>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ── Right Column ── -->
+    <div class="col-span-4 space-y-6">
+
+      <!-- Pricing & Capacity -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Policy &amp; Rates</h3>
+        <div class="space-y-5">
+
+          <div class="space-y-2">
+            <label class="block font-label-caps text-label-caps text-on-surface-variant">Base Rate (Per Night) *</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">$</span>
+              <input formControlName="basePrice" type="number" placeholder="0.00"
+                class="w-full pl-8 pr-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none"
+                [class.border-error]="roomForm.get('basePrice')?.invalid && roomForm.get('basePrice')?.touched" />
+            </div>
+            <p *ngIf="roomForm.get('basePrice')?.invalid && roomForm.get('basePrice')?.touched"
+              class="text-error text-xs">A valid base price is required.</p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block font-label-caps text-label-caps text-on-surface-variant">Weekend Rate</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">$</span>
+              <input formControlName="weekendPrice" type="number" placeholder="Leave blank to use base rate"
+                class="w-full pl-8 pr-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block font-label-caps text-label-caps text-on-surface-variant">Max Adults</label>
+              <input formControlName="maxAdults" type="number" min="1" max="10"
+                class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+            <div class="space-y-2">
+              <label class="block font-label-caps text-label-caps text-on-surface-variant">Max Children</label>
+              <input formControlName="maxChildren" type="number" min="0" max="10"
+                class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg text-admin-data font-admin-data focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Image Upload -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs mb-6">Room Gallery</h3>
+        <div class="space-y-4">
+          <!-- Existing image preview -->
+          <div *ngIf="room && room.images && room.images.length > 0"
+            class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant">
+            <img [src]="room.images[0]" [alt]="room.name" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+              <button type="button" class="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40">
+                <span class="material-symbols-outlined">visibility</span>
+              </button>
+            </div>
+            <div class="absolute top-2 left-2 px-2 py-1 bg-primary text-white text-[10px] font-bold rounded">
+              Primary
+            </div>
+          </div>
+          <!-- Upload zone -->
+          <div class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center text-center gap-2 hover:bg-surface transition-colors cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+              <span class="material-symbols-outlined">cloud_upload</span>
+            </div>
+            <p class="text-admin-data font-admin-data text-on-surface">Click to upload or drag &amp; drop</p>
+            <p class="text-[11px] text-on-surface-variant">PNG, JPG (max 2MB)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Availability Toggle -->
+      <section class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+        <h3 class="font-admin-data text-on-surface uppercase tracking-widest text-xs mb-4">Availability</h3>
+        <div class="flex items-center justify-between p-3 bg-surface-variant/30 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span [class]="isActive ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse' : 'w-2 h-2 rounded-full bg-outline'"></span>
+            <span class="font-admin-data text-admin-data">
+              {{ isActive ? 'Active in Inventory' : 'Inactive / Maintenance' }}
+            </span>
+          </div>
+          <button type="button" (click)="toggleStatus()"
+            [class]="isActive
+              ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-primary'
+              : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-surface-variant'">
+            <span [class]="isActive
+              ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
+              : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'">
+            </span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </form>
+</div>

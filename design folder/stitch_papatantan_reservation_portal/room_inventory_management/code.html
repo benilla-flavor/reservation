@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#494551",
+                        "inverse-primary": "#cfbcff",
+                        "surface": "#fdf7ff",
+                        "on-surface": "#1d1b20",
+                        "on-primary-container": "#e0d2ff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-background": "#1d1b20",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "primary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9",
+                        "secondary-container": "#e1d4fd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#503d00",
+                        "background": "#fdf7ff",
+                        "secondary-fixed": "#e9ddff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-container-high": "#ece6ee",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-container": "#f2ecf4",
+                        "outline": "#7a7582",
+                        "inverse-surface": "#322f35",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#ded8e0",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container-low": "#f8f2fa",
+                        "secondary": "#63597c",
+                        "primary": "#4f378a",
+                        "tertiary-container": "#c9a74d",
+                        "on-secondary-container": "#645a7d",
+                        "surface-bright": "#fdf7ff",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#cbc4d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#765b00",
+                        "surface-tint": "#6750a4",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-primary-fixed": "#22005d",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#cfbcff",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary-container": "#6750a4",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "fontFamily": {
+                        "admin-data": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-luxury": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .sidebar-active {
+            transform: translateX(4px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbc4d2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-admin-data">
+<!-- Admin Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-4 gap-2 z-40">
+<div class="mb-8 px-2">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Admin Portal</h1>
+<p class="text-on-surface-variant opacity-70 text-sm">Operational Suite</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-admin-data">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-admin-data">Reservations</span>
+</a>
+<!-- ACTIVE TAB: Room Inventory -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg sidebar-active font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bed</span>
+<span class="text-admin-data">Room Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-admin-data">Guest Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span class="text-admin-data">Housekeeping</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-admin-data">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-admin-data">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-admin-data">Support</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-2">
+<img alt="Staff Profile" class="w-10 h-10 rounded-full border border-outline-variant object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs0xaiDGnYvqIqLoQ1_irbGh-aybI6MGE4m7Lxgl1PcjBNJFIEaMfkjSDWatSC6OUFTB2s84EmG5YPMjD0W_GznKTZHJ4hreZrauPjfQKYt6f3Qh_I9H0hur5rw3emF0x4Gh4vtYxIdsesRfY7lKXXY3ANodiB6-zVcoeiqG72VwtCFDjxwB3suD5n3-kU8IIGz8cDiWvgkAjoi42PjEPHrv5BBJrOIQhT8hWUjYkg4-ZI4D4-IHB4MW-ge0YarxaEGOhYxhYiX_qv"/>
+<div class="flex flex-col">
+<span class="text-admin-data text-xs font-bold">Marcus Chen</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Manager</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen p-8">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Room Inventory</h2>
+<div class="flex items-center gap-4 text-on-surface-variant text-sm">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> 42 Available</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span> 118 Occupied</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> 4 Maintenance</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container h-10 pl-10 pr-4 rounded-lg border-none text-admin-data w-64 focus:ring-2 focus:ring-primary" placeholder="Search rooms..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 h-10 rounded-lg text-admin-data font-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">add</span>
+                    New Booking
+                </button>
+</div>
+</header>
+<!-- View Controls & Filters -->
+<section class="flex justify-between items-center mb-6 bg-surface-container-lowest p-3 rounded-xl border border-outline-variant">
+<div class="flex gap-2">
+<button class="px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-md text-sm font-medium">All Rooms</button>
+<button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Suites</button>
+<button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Deluxe</button>
+<button class="px-4 py-1.5 hover:bg-surface-container-high rounded-md text-sm font-medium transition-colors">Standard</button>
+</div>
+<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden">
+<button class="p-2 bg-surface-container-high text-primary border-r border-outline-variant">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high text-outline">
+<span class="material-symbols-outlined">table_chart</span>
+</button>
+</div>
+</section>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- Room Card: Occupied -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-colors">
+<div class="p-4 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Floor 04</span>
+<h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room 402</h3>
+<p class="text-xs text-on-surface-variant mt-1">Presidential Suite</p>
+</div>
+<span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Occupied</span>
+</div>
+<div class="p-4 bg-surface-container-low/30">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-lg">person</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Guest</p>
+<p class="text-sm font-semibold">Julianna V. Sterling</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Check-out</p>
+<p class="text-sm">Oct 24, 2024</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Balance</p>
+<p class="text-sm font-semibold text-primary">$1,240.00</p>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-container-lowest flex gap-2">
+<button class="flex-1 py-2 rounded-md bg-surface-container-high text-on-surface-variant text-xs font-bold hover:bg-outline-variant transition-colors">Edit</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Room Card: Available -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-colors">
+<div class="p-4 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Floor 02</span>
+<h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room 215</h3>
+<p class="text-xs text-on-surface-variant mt-1">Deluxe Terrace</p>
+</div>
+<span class="bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Available</span>
+</div>
+<div class="p-4 h-[116px] flex flex-col justify-center items-center text-center opacity-40">
+<span class="material-symbols-outlined text-4xl mb-1">bed</span>
+<p class="text-xs italic">Ready for guest arrival</p>
+</div>
+<div class="p-3 bg-surface-container-lowest flex gap-2">
+<button class="flex-1 py-2 rounded-md bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-colors">Book Now</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</div>
+<!-- Room Card: Maintenance -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-error transition-colors">
+<div class="p-4 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Floor 01</span>
+<h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room 108</h3>
+<p class="text-xs text-on-surface-variant mt-1">Junior Suite</p>
+</div>
+<span class="bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Maintenance</span>
+</div>
+<div class="p-4 bg-red-50/30">
+<div class="flex items-start gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center text-red-600 mt-1">
+<span class="material-symbols-outlined text-lg">build</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Issue Reported</p>
+<p class="text-sm font-semibold">AC Unit Malfunction</p>
+<p class="text-xs text-on-surface-variant">Assigned: Tech Squad B</p>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-container-lowest flex gap-2">
+<button class="flex-1 py-2 rounded-md bg-surface-container-high text-on-surface-variant text-xs font-bold hover:bg-outline-variant transition-colors">View Task</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-green-600 hover:bg-green-50 transition-colors">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+</button>
+</div>
+</div>
+<!-- Room Card: Available -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-colors">
+<div class="p-4 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Floor 03</span>
+<h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room 312</h3>
+<p class="text-xs text-on-surface-variant mt-1">Deluxe Suite</p>
+</div>
+<span class="bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Available</span>
+</div>
+<div class="p-4 h-[116px] flex flex-col justify-center items-center text-center opacity-40">
+<span class="material-symbols-outlined text-4xl mb-1">bed</span>
+<p class="text-xs italic">Cleaning in progress</p>
+</div>
+<div class="p-3 bg-surface-container-lowest flex gap-2">
+<button class="flex-1 py-2 rounded-md bg-primary text-on-primary text-xs font-bold hover:opacity-90 transition-colors">Book Now</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</div>
+<!-- Room Card: Occupied -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-colors">
+<div class="p-4 border-b border-outline-variant flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Floor 05</span>
+<h3 class="text-xl font-bold text-on-surface leading-none mt-1">Room 501</h3>
+<p class="text-xs text-on-surface-variant mt-1">Grand Penthouse</p>
+</div>
+<span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Occupied</span>
+</div>
+<div class="p-4 bg-surface-container-low/30">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-lg">person</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Guest</p>
+<p class="text-sm font-semibold">Arthur Morgan</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Check-out</p>
+<p class="text-sm">Oct 26, 2024</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Balance</p>
+<p class="text-sm font-semibold text-primary">$5,400.00</p>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-container-lowest flex gap-2">
+<button class="flex-1 py-2 rounded-md bg-surface-container-high text-on-surface-variant text-xs font-bold hover:bg-outline-variant transition-colors">Edit</button>
+<button class="px-3 py-2 rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+</button>
+</div>
+</div>
+<!-- Add New Room Placeholder Card -->
+<button class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-8 text-on-surface-variant hover:border-primary hover:text-primary hover:bg-surface-container-lowest transition-all group min-h-[250px]">
+<div class="w-12 h-12 rounded-full border-2 border-dashed border-current flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<p class="font-bold">Add New Room</p>
+<p class="text-xs opacity-60">Expand inventory</p>
+</button>
+</div>
+</main>
+<!-- Success Toast (Hidden) -->
+<div class="fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-lg shadow-xl translate-y-20 transition-transform duration-300 flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<span class="text-sm font-medium">Room status updated successfully</span>
+</div>
+<script>
+        // Simple Interaction logic for demo
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+            }, 3000);
+        }
+
+        // Add event listeners for toggling actions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(btn.innerText.includes('Book') || btn.innerText.includes('Edit') || btn.querySelector('.material-symbols-outlined')?.innerText === 'sync_alt') {
+                    // Logic would go here
+                    console.log('Action triggered');
+                }
+            });
+        });
+
+        // Toggle Grid/Table view simulation
+        const viewButtons = document.querySelectorAll('section .flex.items-center button');
+        viewButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewButtons.forEach(b => {
+                    b.classList.remove('bg-surface-container-high', 'text-primary');
+                    b.classList.add('text-outline');
+                });
+                btn.classList.add('bg-surface-container-high', 'text-primary');
+                btn.classList.remove('text-outline');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,195 @@
+<div class="min-h-screen bg-surface">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 bg-surface/90 backdrop-blur-md z-40 border-b border-outline-variant px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-4">
+      <h2 class="font-headline-lg text-xl text-primary" style="font-family:'Playfair Display',serif">Pricing &amp; Seasonality</h2>
+      <div class="h-6 w-px bg-outline-variant"></div>
+      <!-- Save indicator -->
+      <div *ngIf="saveVisible" class="flex items-center gap-2 text-on-surface-variant text-sm transition-opacity">
+        <span class="material-symbols-outlined text-sm">{{ saveIndicator.includes('✓') ? 'check_circle' : 'sync' }}</span>
+        <span>{{ saveIndicator }}</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+        <span class="text-xs font-bold text-on-surface-variant">Holiday Overrides</span>
+        <button type="button" (click)="toggleHoliday()"
+          [class]="holidayOverride
+            ? 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-primary'
+            : 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-surface-variant'">
+          <span [class]="holidayOverride
+            ? 'translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
+            : 'translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'">
+          </span>
+        </button>
+      </div>
+      <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-admin-data flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+        <span class="material-symbols-outlined">add</span>
+        Add Pricing Rule
+      </button>
+    </div>
+  </header>
+
+  <div class="p-8 space-y-8">
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div *ngFor="let kpi of kpis"
+        class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+        <div class="flex justify-between items-start">
+          <span class="text-on-surface-variant font-semibold text-sm">{{ kpi.label }}</span>
+          <span [class]="'material-symbols-outlined ' + kpi.color">{{ kpi.icon }}</span>
+        </div>
+        <div class="mt-4">
+          <p class="text-3xl font-display-luxury text-on-surface">{{ kpi.value }}</p>
+          <p class="text-xs text-on-surface-variant mt-1">{{ kpi.sub }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Matrix -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+      <div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+        <h3 class="font-bold text-on-surface">Room Type Pricing Matrix</h3>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+            <span class="material-symbols-outlined text-sm">search</span>
+          </span>
+          <input type="text" placeholder="Search room type..."
+            class="pl-10 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-xs focus:ring-1 focus:ring-primary focus:outline-none w-64" />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low/50 text-on-surface-variant text-xs uppercase tracking-wider">
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant">Room Type</th>
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant">Base Rate</th>
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant">Weekend Surge</th>
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant">Max Guests</th>
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant">Relative Multiplier</th>
+              <th class="px-6 py-4 font-semibold border-b border-outline-variant text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr *ngFor="let room of rooms" class="hover:bg-surface-container-low/30 transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex-shrink-0">
+                    <img [src]="room.images[0]" [alt]="room.name" class="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <p class="font-bold text-on-surface">{{ room.name }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ room.sqft }}m² · {{ room.maxAdults }} Adults</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 font-medium">
+                <div class="relative w-28">
+                  <span class="absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">$</span>
+                  <input type="number" [value]="getBase(room.id)"
+                    (change)="onBaseChange(room.id, $any($event.target).value)"
+                    class="w-full pl-6 pr-2 py-1.5 border border-outline-variant rounded-md text-sm bg-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none" />
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="relative w-28">
+                  <span class="absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">$</span>
+                  <input type="number" [value]="getWeekend(room.id)"
+                    (change)="onWeekendChange(room.id, $any($event.target).value)"
+                    class="w-full pl-6 pr-2 py-1.5 border border-outline-variant rounded-md text-sm bg-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none" />
+                </div>
+              </td>
+              <td class="px-6 py-4 text-on-surface-variant">{{ room.maxAdults + room.maxChildren }} Guests</td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-primary h-full" [style.width]="multiplierWidth(room.id)"></div>
+                  </div>
+                  <span class="text-xs">{{ (room.basePrice / 1000).toFixed(2) }}x</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button class="text-outline hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined">edit</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Seasonality -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Scheduled Shifts -->
+      <div class="md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+          <h3 class="font-bold text-on-surface">Scheduled Seasonality Shifts</h3>
+          <button class="text-primary text-xs font-bold hover:underline">View Calendar</button>
+        </div>
+        <div class="p-6 space-y-4">
+          <div *ngFor="let s of seasonal"
+            class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg border-l-4 border-primary">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined">event</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <h4 class="font-bold text-on-surface">{{ s.label }}</h4>
+                <span class="text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant">Scheduled</span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1">
+                {{ s.startDate | date:'MMM d' }} - {{ s.endDate | date:'MMM d' }} · {{ s.multiplier }}x multiplier applied globally.
+              </p>
+            </div>
+            <button class="text-outline hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-lg">delete</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Overrides -->
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col">
+        <div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+          <h3 class="font-bold text-on-surface">Quick Manual Overrides</h3>
+        </div>
+        <div class="p-6 space-y-6">
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Inventory Emergency Floor</label>
+            <div class="flex items-center gap-2">
+              <input type="range" class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" />
+              <span class="text-xs font-bold text-primary">70%</span>
+            </div>
+            <p class="text-[10px] text-on-surface-variant mt-2 italic">Prevents price drops below 70% of base rate.</p>
+          </div>
+          <div class="h-px bg-outline-variant"></div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-4">Immediate Surge Logic</label>
+            <div class="space-y-3">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" />
+                <span class="text-xs font-body-md">Same-day flash discount (10%)</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" />
+                <span class="text-xs font-body-md">Hyper-surge if occupancy &gt; 95%</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" />
+                <span class="text-xs font-body-md">Loyalty member flat pricing</span>
+              </label>
+            </div>
+          </div>
+          <button class="w-full py-2.5 border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors text-xs">
+            Manage All Rules
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

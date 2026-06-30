@@ -1,0 +1,145 @@
+<div class="p-8 max-w-[1600px]">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center mb-10">
+    <div class="relative w-96">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+      <input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 font-admin-data text-admin-data focus:ring-2 focus:ring-primary/20"
+        placeholder="Search guests, rooms, or transactions..." type="text" />
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="relative p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+      </button>
+      <div class="h-8 w-px bg-outline-variant mx-2"></div>
+      <div class="text-right">
+        <p class="font-admin-data text-admin-data text-on-surface">{{ today | date:'MMM d, y' }}</p>
+        <p class="text-[11px] text-on-surface-variant font-medium">General Manager</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+    <div *ngFor="let kpi of kpis" class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col gap-4">
+      <div class="flex justify-between items-start">
+        <div [class]="'p-2 rounded-lg ' + kpi.bg">
+          <span class="material-symbols-outlined">{{ kpi.icon }}</span>
+        </div>
+        <span [class]="'text-xs font-bold px-2 py-1 rounded-full ' + kpi.bg + ' ' + kpi.color">{{ kpi.delta }}</span>
+      </div>
+      <div>
+        <p class="text-on-surface-variant font-label-caps text-label-caps uppercase mb-1">{{ kpi.label }}</p>
+        <h2 class="text-3xl font-admin-data font-bold text-on-surface">{{ kpi.value }}</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 mb-10 overflow-hidden">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-headline-lg text-2xl text-on-surface">Weekly Occupancy Timeline</h3>
+      <div class="flex items-center gap-2">
+        <button class="p-1 hover:bg-surface-variant rounded transition-colors">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <span class="font-admin-data text-admin-data px-4">This Week</span>
+        <button class="p-1 hover:bg-surface-variant rounded transition-colors">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </div>
+    <div class="overflow-x-auto admin-scroll">
+      <div class="min-w-[800px]">
+        <!-- Header -->
+        <div class="grid pb-4 mb-4 border-b border-outline-variant" style="grid-template-columns: 160px repeat(7, 1fr)">
+          <div class="font-label-caps text-label-caps text-on-surface-variant uppercase">Room</div>
+          <div *ngFor="let d of ['MON','TUE','WED','THU','FRI','SAT','SUN']"
+            class="text-center font-label-caps text-label-caps text-on-surface-variant">{{ d }}</div>
+        </div>
+        <!-- Rows -->
+        <div *ngFor="let res of reservations.slice(0,4)"
+          class="grid py-3 items-center hover:bg-surface-container transition-colors rounded-lg"
+          style="grid-template-columns: 160px repeat(7, 1fr)">
+          <div class="font-admin-data text-admin-data text-on-surface font-semibold pl-2">
+            Room {{ res.roomNumber }}
+          </div>
+          <div class="col-span-4 px-1">
+            <div class="bg-primary-container text-on-primary-container h-8 rounded-full flex items-center px-4 text-xs font-bold overflow-hidden whitespace-nowrap shadow-sm">
+              {{ res.guestName }}
+            </div>
+          </div>
+          <div class="col-span-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Grid -->
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+    <!-- Recent Reservations -->
+    <section class="xl:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline-lg text-2xl text-on-surface">Recent Reservations</h3>
+        <a [routerLink]="['/admin/reservations']" class="text-primary font-admin-data text-admin-data hover:underline cursor-pointer">View All</a>
+      </div>
+      <table class="w-full text-left font-admin-data text-admin-data">
+        <thead>
+          <tr class="border-b border-outline-variant text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+            <th class="pb-4 font-semibold">Guest Name</th>
+            <th class="pb-4 font-semibold">Room Type</th>
+            <th class="pb-4 font-semibold">Dates</th>
+            <th class="pb-4 font-semibold">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/30">
+          <tr *ngFor="let res of reservations.slice(0,5)" class="hover:bg-surface-container-low transition-colors">
+            <td class="py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
+                  {{ res.guestName.charAt(0) }}
+                </div>
+                <span>{{ res.guestName }}</span>
+              </div>
+            </td>
+            <td class="py-4 text-on-surface-variant">{{ res.roomType || 'Room ' + res.roomNumber }}</td>
+            <td class="py-4 text-on-surface-variant">{{ res.checkInDate | date:'MMM d' }} - {{ res.checkOutDate | date:'MMM d' }}</td>
+            <td class="py-4">
+              <span [class]="'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ' + statusClass(res.status)">
+                {{ res.status | titlecase }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Room Readiness -->
+    <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+      <h3 class="font-headline-lg text-2xl text-on-surface mb-6">Room Readiness</h3>
+      <div class="space-y-6">
+        <div *ngFor="let r of roomReadiness" class="flex justify-between items-center">
+          <div class="flex items-center gap-3">
+            <span [class]="'w-3 h-3 rounded-full ' + r.color"></span>
+            <span class="font-admin-data text-admin-data text-on-surface">{{ r.label }}</span>
+          </div>
+          <span class="font-bold text-on-surface">{{ r.count }}</span>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-outline-variant mt-6">
+        <p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-4">Quick Alerts</p>
+        <div class="bg-error-container/20 border-l-4 border-error p-4 rounded-r-lg mb-3">
+          <p class="font-admin-data text-xs text-on-error-container font-bold">Suite 204: Water Leak Reported</p>
+          <p class="text-[10px] text-on-error-container/70 mt-1">Maintenance ticket #842 assigned.</p>
+        </div>
+        <div class="bg-primary-fixed/20 border-l-4 border-primary p-4 rounded-r-lg">
+          <p class="font-admin-data text-xs text-on-primary-fixed-variant font-bold">VIP Arrival: Mr. Branson</p>
+          <p class="text-[10px] text-on-primary-fixed-variant/70 mt-1">Arriving 2:00 PM. Prepare champagne service.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

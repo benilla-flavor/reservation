@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Papatantan Luxury Resorts | Serenity &amp; Sophistication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#494551",
+                        "inverse-primary": "#cfbcff",
+                        "surface": "#fdf7ff",
+                        "on-surface": "#1d1b20",
+                        "on-primary-container": "#e0d2ff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-background": "#1d1b20",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "primary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9",
+                        "secondary-container": "#e1d4fd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#503d00",
+                        "background": "#fdf7ff",
+                        "secondary-fixed": "#e9ddff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-container-high": "#ece6ee",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "surface-container": "#f2ecf4",
+                        "outline": "#7a7582",
+                        "inverse-surface": "#322f35",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#ded8e0",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container-low": "#f8f2fa",
+                        "secondary": "#63597c",
+                        "primary": "#4f378a",
+                        "tertiary-container": "#c9a74d",
+                        "on-secondary-container": "#645a7d",
+                        "surface-bright": "#fdf7ff",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#cbc4d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#765b00",
+                        "surface-tint": "#6750a4",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-primary-fixed": "#22005d",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#cfbcff",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary-container": "#6750a4",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-secondary": "#ffffff",
+                        "luxury-gold": "#C5A059"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "admin-data": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-luxury": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(29, 27, 32, 0.4), rgba(29, 27, 32, 0.1) 50%, rgba(29, 27, 32, 0.4));
+        }
+        .glass-booking {
+            background: rgba(253, 247, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 196, 210, 0.3);
+        }
+        .transition-slow { transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-luxury-gold selection:text-white">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 transition-all duration-500 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center px-10 py-6 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-12">
+<a class="font-display-luxury text-display-luxury tracking-widest text-primary dark:text-inverse-primary" href="#">
+                    Papatantan
+                </a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1" href="#">Suites</a>
+<a class="font-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Experience</a>
+<a class="font-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Dining</a>
+<a class="font-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Wellness</a>
+<a class="font-label-caps text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Gallery</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">language</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">person</button>
+<button class="hidden md:block px-8 py-3 bg-primary text-on-primary rounded-full font-label-caps tracking-widest hover:bg-primary/90 transition-all active:scale-95">
+                    Book Now
+                </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[800px] flex flex-col justify-center items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury lobby interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtWBKOAGkSW_f_ASzG_fnfvEFCi-E82VxPMugbEmThAjWjyjPbZTeBRzfj1x-hUyNmBkQf7CMnMZvPwZDtuFqzIGqLuDNgWsy4MReZBBgxKbHF5-XL1LxulUqFqE_rgKkxlT32QlYqi1EFWFDvZTpc54mDwd1Tv7NrJJH2VntzvwboNW2CJYmBC7dJ_2Ky1f8ecAAhZ4E1LBwR5ZSyxTbTYqWKRtgZ2Kv1TTIoX-8QVoiARQclf3vQQHM64"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center px-6 max-w-4xl mx-auto space-y-8">
+<p class="font-label-caps text-white tracking-[0.3em] uppercase opacity-90 stagger-1 transition-slow">The Pinnacle of Living</p>
+<h1 class="font-display-luxury text-6xl md:text-8xl text-white leading-tight stagger-2 transition-slow">
+                    Papatantan Luxury Resorts
+                </h1>
+<p class="font-headline-lg text-white/90 italic stagger-3 transition-slow">
+                    Where Serenity Meets Sophistication
+                </p>
+</div>
+<!-- Horizontal Search Bar / Booking Engine -->
+<div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-5xl px-6 z-20">
+<div class="glass-booking rounded-2xl p-2 md:p-4 flex flex-col md:flex-row items-center gap-2 md:gap-4 shadow-2xl">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 w-full">
+<!-- Date Range Picker Mockup -->
+<div class="relative group">
+<label class="absolute left-4 top-2 text-[10px] font-label-caps text-on-surface-variant/60 uppercase">Check-In / Out</label>
+<div class="w-full bg-surface-container-low rounded-xl px-4 pt-6 pb-2 border-b border-transparent group-hover:border-luxury-gold transition-colors flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined text-luxury-gold text-lg">calendar_today</span>
+<span class="text-sm font-medium">Oct 12 - Oct 18, 2024</span>
+</div>
+</div>
+<!-- Guest Selector Mockup -->
+<div class="relative group">
+<label class="absolute left-4 top-2 text-[10px] font-label-caps text-on-surface-variant/60 uppercase">Guests</label>
+<div class="w-full bg-surface-container-low rounded-xl px-4 pt-6 pb-2 border-b border-transparent group-hover:border-luxury-gold transition-colors flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined text-luxury-gold text-lg">group</span>
+<span class="text-sm font-medium">2 Adults, 1 Child</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto px-10 py-5 bg-luxury-gold text-white font-label-caps tracking-widest rounded-xl hover:bg-[#B38E47] transition-all flex items-center justify-center gap-2 group whitespace-nowrap">
+                        Search Rooms
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bento Highlights Section -->
+<section class="max-w-[1440px] mx-auto px-10 py-32 space-y-16">
+<div class="text-center space-y-4 max-w-2xl mx-auto">
+<span class="text-luxury-gold font-label-caps tracking-[0.2em] uppercase">Exclusivity Defined</span>
+<h2 class="font-display-luxury text-4xl md:text-5xl">Unrivaled Sanctuary</h2>
+<p class="text-on-surface-variant leading-relaxed">Discover a world where architectural brilliance meets the tranquility of nature. Every corner is designed to inspire a sense of profound calm and timeless elegance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto md:h-[800px]">
+<!-- Experience Card 1 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl bg-surface-container-high transition-all duration-700">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A serene luxury spa treatment room with soft, warm golden lighting filtering through vertical wooden slats. A minimalist massage table sits in the center, surrounded by smooth grey stone walls and a small indoor water feature. The atmosphere is deeply tranquil, high-end, and meditative, reflecting a modern organic aesthetic with a palette of cream, gold, and charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoKzL89tymEAB5ExYUeLZl6sMEcSsza4HIDv-4ZAziHlTqB8doITMep3j5ioHf6AaRl2RD0bnzgTzAn1BfC_0B4sxx3_nF23i7zOuqhhp6IHslk85C8uWrTdxFqAba-Jf82LhgYreCOSoE7o1rBbU4oIDxP8cfJ1-Ee3aUw7DGz4A1O0aF-iAFvePzDNCWRywqUdOxk9BRGucoHX6_piHGCtrJxiMZLwKUt_Kyd9RgtPWNlGohokO3ynASuw62gxRLsygVmyi3WCg5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-12">
+<h3 class="font-display-luxury text-white text-3xl mb-4">Wellness Sanctuary</h3>
+<p class="text-white/80 max-w-md">Indulge in holistic therapies designed to harmonize mind, body, and spirit in our award-winning spa.</p>
+</div>
+</div>
+<!-- Experience Card 2 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-3xl bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="An expansive infinity pool at dusk, merging seamlessly with the deep blue horizon of the ocean. The pool area features minimalist white sun loungers and a sleek pool deck made of light-colored natural stone. Soft architectural lighting highlights the clean lines of the resort, creating a peaceful, luxurious evening mood with cool blues and warm amber accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZOSxLn20fX8BU0aP9Y4PRa9G7_L6xWolcoQu_REFMPN84hcQ3Dn3sRj945-IksGwg_CgABm9cx7kjjSZi6LKeWX7TWzzEKqbhWdqUplf0u94cB2lsO0Tgwdc9LM5YgyVFJNFOjKG69dYnuWZtr0Ba-4xvnKm3gfzLtSb2HQkRh_9bB-u7Ur8TVa51N8Kc9yRPTA_8pY4qjGxq8GIMc8cW5Igy-7G1a9CQFMVEftEtoCcoQQ_Q5EBUipFMSgal2hIlx_QMLr_lQYQD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-12">
+<h3 class="font-display-luxury text-white text-3xl mb-4">Infinity Horizons</h3>
+<p class="text-white/80">Where the sky meets the sea.</p>
+</div>
+</div>
+<!-- Experience Card 3 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-3xl bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A high-end cocktail bar with a dark, moody atmosphere. The back bar is illuminated by soft amber lighting, showcasing rows of premium crystal glassware. A professional bartender is meticulously preparing a craft cocktail, with fine mist and ice crystals caught in a spotlight. The style is sophisticated, corporate minimalist yet warm, using slate greys and rich wood textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUGYM3zI9U_-q09lD_w7aPc9lBDpKOu05VZs97VQSyk5LjVI4eDy6LvQeLh6JTCe4pCokIYRh0_Rarr4HXrw0Zp5dX2TGFdlFTArwykaedi3ZgNLo6URVEnTtpacsfbuN0e7DQL8dQRXMm_Eu_U4JEWRb3Wcjdb2FHgcjsdwikS58y9Qt51qgA7l-L5GOly5B2Im74eA-vFywGVR5xURxkO41ok2pQXBYwSaLpJ0IOrMbi61ZjMewvftsYdVQ4hPT4HxtMMFnUQeSW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-12">
+<h3 class="font-display-luxury text-white text-3xl mb-4">Artisanal Spirits</h3>
+<p class="text-white/80">Masterfully crafted cocktails.</p>
+</div>
+</div>
+<!-- Experience Card 4 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl bg-surface-container-high">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" data-alt="A grand luxury hotel suite bedroom with a large floor-to-ceiling window looking out onto a lush private garden. The room is decorated in a modern organic style with layers of textured white linens, a large olive tree in a terracotta pot, and minimalist wooden furniture. The lighting is bright and airy, capturing a mid-morning glow that emphasizes the serene, sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU2fxxQxpGQSb6Q_aHJLC1ljaKc_IE2s8-b6RfDa8qWGEJH4ZbEyhG5Bwoi7L2REa99dUSlLOTesjMMGF65SZ6mhn66sNsF9Copx4PuFbx2RYDAdjEog0ylhYVYXN6SpSbrdaBj5CMOOpVXBq37hgWFly_zE6GQ9rcmCIwulIu2b8liDyJsdz6jUkItnE7LRO5k3UR06H9oB6RlE16lr8ZmiVlIus1rEhcC6eziI7JBY3a4o8E1Ee5O-MwimtmOnYoZvD1kRgIdrU3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-12">
+<h3 class="font-display-luxury text-white text-3xl mb-4">Imperial Suites</h3>
+<p class="text-white/80 max-w-md">Experience the height of comfort in our signature suites, where every detail is tailored to your desires.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Footer-ish Section -->
+<section class="bg-surface-container-lowest py-24 px-10 border-t border-outline-variant">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="max-w-md">
+<h2 class="font-display-luxury text-4xl mb-4">Stay Inspired</h2>
+<p class="text-on-surface-variant">Join our inner circle for exclusive offers, curated travel experiences, and updates from the Papatantan world.</p>
+</div>
+<div class="w-full max-w-lg">
+<form class="flex flex-col sm:flex-row gap-4">
+<input class="flex-1 bg-surface-container-high border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-luxury-gold/30 transition-all font-body-md" placeholder="Your email address" type="email"/>
+<button class="px-8 py-4 bg-primary text-on-primary rounded-xl font-label-caps tracking-widest hover:bg-primary/90 transition-all">Subscribe</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-16 border-t border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="space-y-6">
+<span class="font-display-luxury text-headline-lg text-primary dark:text-inverse-primary block">Papatantan</span>
+<p class="font-body-md text-on-surface-variant dark:text-outline-variant leading-relaxed">
+                    Crafting extraordinary memories across the globe's most breathtaking destinations.
+                </p>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface dark:text-inverse-on-surface mb-6">Explore</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Our Suites</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Gastronomy</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Wellness</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Local Guide</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-on-surface dark:text-inverse-on-surface mb-6">Support</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-on-surface dark:text-inverse-on-surface mb-6">Contact</h4>
+<div class="space-y-2 font-body-md text-on-surface-variant dark:text-outline-variant">
+<p>123 Serenity Blvd, Suite 100</p>
+<p>contact@papatantan.com</p>
+<p>+1 (800) 555-SERENE</p>
+</div>
+<div class="flex gap-4">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-luxury-gold transition-colors" href="#">share</a>
+<a class="material-symbols-outlined text-on-surface-variant hover:text-luxury-gold transition-colors" href="#">camera</a>
+<a class="material-symbols-outlined text-on-surface-variant hover:text-luxury-gold transition-colors" href="#">movie</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant dark:border-outline">
+<p class="text-center font-body-md text-on-surface-variant dark:text-outline-variant opacity-60">
+                © 2024 Papatantan Luxury Resorts. All rights reserved.
+            </p>
+</div>
+</footer>
+<script>
+        // Header transparency scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-4', 'shadow-md');
+                header.classList.remove('py-6', 'shadow-sm');
+            } else {
+                header.classList.remove('py-4', 'shadow-md');
+                header.classList.add('py-6', 'shadow-sm');
+            }
+        });
+
+        // Simple Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.transition-slow').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,252 @@
+<div class="flex flex-col h-full">
+
+  <!-- Top Bar -->
+  <header class="h-16 flex items-center justify-between px-8 bg-surface-container-lowest border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-4">
+      <h2 class="font-headline-lg text-xl font-bold text-on-surface">Reservations Management</h2>
+      <div class="bg-secondary-container/30 px-3 py-1 rounded-full">
+        <span class="text-xs font-bold text-on-secondary-fixed-variant">{{ reservations.length }} Total Bookings</span>
+      </div>
+    </div>
+    <div class="relative">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+      <input (input)="search($any($event.target).value)"
+        class="pl-10 pr-4 py-2 bg-surface-container border border-outline-variant rounded-lg text-sm w-80 focus:ring-1 focus:ring-primary focus:outline-none"
+        placeholder="Search by Guest, Email, ID..." type="text" />
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <section class="p-6 bg-surface-container-low shrink-0">
+    <div class="flex flex-wrap items-center gap-6 bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Status Filter</label>
+        <div class="flex items-center gap-1 bg-surface-container border border-outline-variant rounded-lg p-1">
+          <button *ngFor="let s of ['all','confirmed','pending','checked_in','checked_out','cancelled']"
+            (click)="filter(s)"
+            [class]="activeStatus === s
+              ? 'px-3 py-1.5 text-xs font-medium bg-surface shadow-sm rounded-md text-primary'
+              : 'px-3 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-all'">
+            {{ s === 'checked_in' ? 'Checked In' : s === 'checked_out' ? 'Checked Out' : (s | titlecase) }}
+          </button>
+        </div>
+      </div>
+      <div class="ml-auto">
+        <button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-sm hover:opacity-90 transition-all">
+          <span class="material-symbols-outlined text-sm">download</span>
+          Export CSV
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="flex-1 px-8 pb-8 overflow-hidden">
+    <div class="h-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col">
+      <div class="overflow-x-auto overflow-y-auto flex-1 admin-scroll">
+        <table class="w-full text-left border-collapse min-w-[960px]">
+          <thead class="sticky top-0 z-10 bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">ID</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Guest</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Room</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Check-in</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Check-out</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Total</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant">Status</th>
+              <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+
+            <tr *ngFor="let res of filtered" class="hover:bg-surface-container-low transition-colors">
+              <td class="px-6 py-4 text-sm font-medium text-primary">#{{ res.id }}</td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">
+                    {{ res.guestName.charAt(0) }}
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold text-on-surface">{{ res.guestName }}</p>
+                    <p class="text-xs text-on-surface-variant">{{ res.guestEmail }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-on-surface">{{ res.roomType || 'Room ' + res.roomNumber }}</td>
+              <td class="px-6 py-4 text-sm text-on-surface">{{ res.checkInDate | date:'MMM d, y' }}</td>
+              <td class="px-6 py-4 text-sm text-on-surface">{{ res.checkOutDate | date:'MMM d, y' }}</td>
+              <td class="px-6 py-4 text-sm font-bold text-on-surface">${{ res.totalPrice | number:'1.0-0' }}</td>
+              <td class="px-6 py-4">
+                <span [class]="'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ' + statusClass(res.status)">
+                  {{ res.status === 'checked_in' ? 'Checked In' : res.status === 'checked_out' ? 'Checked Out' : (res.status | titlecase) }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="flex items-center justify-end gap-2">
+                  <!-- Edit button -->
+                  <button (click)="openEdit(res)"
+                    class="p-1.5 text-on-surface-variant hover:text-primary transition-colors" title="Edit">
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                  </button>
+                  <!-- Primary status action -->
+                  <ng-container *ngIf="nextAction(res) as act">
+                    <button (click)="runAction(act.action, res.id)"
+                      class="px-3 py-1 bg-primary text-on-primary rounded text-xs font-bold hover:opacity-90 transition-opacity">
+                      {{ act.label }}
+                    </button>
+                  </ng-container>
+                  <!-- Cancel -->
+                  <button *ngIf="res.status !== 'cancelled' && res.status !== 'checked_out'"
+                    (click)="cancel(res.id)"
+                    class="p-1.5 text-on-surface-variant hover:text-error transition-colors" title="Cancel">
+                    <span class="material-symbols-outlined text-sm">cancel</span>
+                  </button>
+                  <!-- Delete -->
+                  <button (click)="deleteReservation(res.id)"
+                    class="p-1.5 text-on-surface-variant hover:text-error transition-colors" title="Delete">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Empty state -->
+            <tr *ngIf="filtered.length === 0">
+              <td colspan="8" class="px-6 py-16 text-center text-on-surface-variant">
+                <span class="material-symbols-outlined text-4xl block mb-4 opacity-40">search_off</span>
+                <p class="font-body-md">No reservations match your filters</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="bg-surface-container-low px-6 py-3 border-t border-outline-variant flex items-center justify-between shrink-0">
+        <p class="text-xs text-on-surface-variant">
+          Showing <strong>{{ filtered.length }}</strong> of <strong>{{ reservations.length }}</strong> bookings
+        </p>
+        <div class="flex items-center gap-2">
+          <button class="p-1 border border-outline-variant rounded hover:bg-surface-container-high transition-colors opacity-50" disabled>
+            <span class="material-symbols-outlined text-sm">chevron_left</span>
+          </button>
+          <button class="px-3 py-1 text-xs font-bold bg-primary text-on-primary rounded">1</button>
+          <button class="p-1 border border-outline-variant rounded hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── Edit Modal ──────────────────────────────────────────── -->
+<div *ngIf="editingRes"
+  class="fixed inset-0 z-50 flex items-center justify-center p-6"
+  style="background:rgba(29,27,32,0.6); backdrop-filter:blur(4px)">
+
+  <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-lg p-8 relative">
+
+    <!-- Close -->
+    <button (click)="closeEdit()"
+      class="absolute top-4 right-4 text-on-surface-variant hover:text-error transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <h3 class="font-headline-lg text-xl text-on-surface mb-6">
+      Edit Reservation <span class="text-primary text-sm font-admin-data">#{{ editingRes.id }}</span>
+    </h3>
+
+    <div class="space-y-5">
+
+      <!-- Guest Name -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Guest Name</label>
+          <input type="text" [(ngModel)]="editingRes.guestName"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Guest Email</label>
+          <input type="email" [(ngModel)]="editingRes.guestEmail"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Room Type -->
+      <div class="space-y-1">
+        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Room Type</label>
+        <select [(ngModel)]="editingRes.roomType"
+          class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none">
+          <option *ngFor="let rt of roomTypeOptions" [value]="rt">{{ rt }}</option>
+        </select>
+      </div>
+
+      <!-- Dates -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Check-In</label>
+          <input type="date" [(ngModel)]="editingRes.checkInDate"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Check-Out</label>
+          <input type="date" [(ngModel)]="editingRes.checkOutDate"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Guests + Total Price -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Adults</label>
+          <input type="number" min="1" [(ngModel)]="editingRes.adultNumber"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Children</label>
+          <input type="number" min="0" [(ngModel)]="editingRes.childNumber"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Total Price ($)</label>
+          <input type="number" min="0" [(ngModel)]="editingRes.totalPrice"
+            class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="space-y-1">
+        <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Status</label>
+        <select [(ngModel)]="editingRes.status"
+          class="w-full border border-outline-variant rounded-lg px-4 py-2.5 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none">
+          <option *ngFor="let s of statusOptions" [value]="s">
+            {{ s === 'checked_in' ? 'Checked In' : s === 'checked_out' ? 'Checked Out' : (s | titlecase) }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex gap-3 mt-8">
+      <button (click)="saveEdit()" [disabled]="editSaving"
+        class="flex-1 bg-primary text-on-primary py-3 rounded-xl font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
+        <span *ngIf="editSaving" class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+        {{ editSaving ? 'Saving...' : 'Save Changes' }}
+      </button>
+      <button (click)="closeEdit()"
+        class="flex-1 border border-outline-variant text-on-surface py-3 rounded-xl font-label-caps text-label-caps hover:bg-surface-container transition-colors">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div [class]="toastVisible
+  ? 'fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-lg shadow-xl flex items-center gap-3 transition-all duration-300 z-50'
+  : 'fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-lg shadow-xl flex items-center gap-3 transition-all duration-300 z-50 translate-y-24 opacity-0'">
+  <span class="material-symbols-outlined text-green-400">check_circle</span>
+  <span class="text-sm font-medium">{{ toast }}</span>
+</div>

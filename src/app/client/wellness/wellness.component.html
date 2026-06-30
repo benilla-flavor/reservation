@@ -1,0 +1,71 @@
+<!-- Hero -->
+<section class="relative w-full overflow-hidden" style="height:85vh">
+  <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1800&auto=format&fit=crop"
+    alt="Wellness Sanctuary" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0"
+    style="background: linear-gradient(to bottom, transparent 60%, #fdf7ff 100%)"></div>
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+    <span class="font-label-caps text-label-caps tracking-[0.2em] uppercase mb-4"
+      style="color:#c9a74d">Holistic Restoration</span>
+    <h1 class="font-display-luxury text-display-luxury text-white drop-shadow-lg">Wellness &amp; Spa</h1>
+  </div>
+</section>
+
+<!-- Facilities Grid -->
+<section class="max-w-7xl mx-auto px-8 py-24">
+  <div class="text-center mb-16">
+    <h2 class="font-headline-lg text-on-surface mb-4">World-Class Sanctuary</h2>
+    <div class="w-16 h-1 mx-auto rounded-full" style="background:#c9a74d"></div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div *ngFor="let f of facilities"
+      class="group p-10 bg-surface-container-low rounded-xl border border-transparent hover:border-primary transition-all duration-500 cursor-default">
+      <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+        <span class="material-symbols-outlined text-primary group-hover:text-on-primary text-4xl">{{ f.icon }}</span>
+      </div>
+      <h3 class="font-headline-lg text-2xl text-on-surface mb-3">{{ f.name }}</h3>
+      <p class="font-body-md text-on-surface-variant">{{ f.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Signature Treatments -->
+<section class="py-24" style="background: rgba(230,224,233,0.3)">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="mb-16">
+      <h2 class="font-headline-lg text-on-surface">Signature Treatments</h2>
+      <p class="font-body-md text-on-surface-variant mt-2">Curated rituals combining ancient wisdom with modern dermatological science.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+      <div *ngFor="let t of treatments" class="flex gap-8 group">
+        <div class="flex-shrink-0 w-24 h-24 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-sm border border-outline-variant">
+          <span class="material-symbols-outlined text-primary text-4xl">{{ t.icon }}</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex justify-between items-baseline mb-2 gap-4">
+            <h3 class="font-headline-lg text-xl text-on-surface">{{ t.name }}</h3>
+            <span class="font-admin-data text-primary whitespace-nowrap">{{ t.price }} / {{ t.duration }}</span>
+          </div>
+          <p class="font-body-md text-on-surface-variant mb-4">{{ t.description }}</p>
+          <a class="inline-flex items-center text-primary font-label-caps text-label-caps tracking-widest hover:gap-4 transition-all cursor-pointer group-hover:underline">
+            BOOK TREATMENT
+            <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="w-full">
+  <div class="py-24 px-8 text-center text-on-primary"
+    style="background: linear-gradient(to right, #4f378a, #6750a4)">
+    <h2 class="font-display-luxury text-display-luxury mb-8">Begin Your Journey</h2>
+    <button class="bg-white text-primary px-12 py-4 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all shadow-xl">
+      Contact Wellness Concierge
+    </button>
+  </div>
+</section>

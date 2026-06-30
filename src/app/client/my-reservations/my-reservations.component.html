@@ -1,0 +1,260 @@
+<div class="pt-32 pb-20 px-6 md:px-10 max-w-[1440px] mx-auto w-full min-h-screen">
+
+  <!-- Welcome -->
+  <section class="mb-12 flex justify-between items-start">
+    <div>
+      <h1 class="font-display-luxury text-display-luxury text-primary mb-2">Welcome back, {{ userName }}</h1>
+      <p class="text-on-surface-variant font-body-md opacity-80">Manage your upcoming retreats and relive your past experiences.</p>
+    </div>
+    <button (click)="signOut()"
+      class="flex items-center gap-2 text-on-surface-variant hover:text-error transition-colors font-body-md text-sm border border-outline-variant px-4 py-2 rounded-lg hover:border-error">
+      <span class="material-symbols-outlined text-base">logout</span>
+      Sign Out
+    </button>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-3 space-y-6">
+      <div class="flex flex-col gap-1">
+        <button (click)="activeTab='upcoming'"
+          [class]="activeTab === 'upcoming'
+            ? 'flex items-center gap-3 text-primary font-bold py-3 border-b-2 border-primary w-fit'
+            : 'flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-3 w-fit'">
+          <span class="material-symbols-outlined">calendar_month</span>
+          Upcoming
+          <span *ngIf="upcoming.length > 0"
+            class="ml-1 text-[10px] bg-primary text-on-primary rounded-full px-2 py-0.5 font-label-caps">
+            {{ upcoming.length }}
+          </span>
+        </button>
+        <button (click)="activeTab='past'"
+          [class]="activeTab === 'past'
+            ? 'flex items-center gap-3 text-primary font-bold py-3 border-b-2 border-primary w-fit'
+            : 'flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-3 w-fit'">
+          <span class="material-symbols-outlined">history</span>
+          Past Stays
+        </button>
+      </div>
+
+      <div class="p-6 bg-primary-fixed/20 rounded-xl border border-primary-fixed/30">
+        <h3 class="font-headline-lg text-lg text-primary mb-3">Need assistance?</h3>
+        <p class="text-on-surface-variant text-sm mb-4 font-body-md">Our concierge is available 24/7 to help with your travel arrangements.</p>
+        <button class="text-primary font-bold text-sm flex items-center gap-2 group">
+          Contact Concierge
+          <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+      </div>
+
+      <a [routerLink]="['/rooms']"
+        class="flex items-center gap-3 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+        <span class="material-symbols-outlined text-primary">explore</span>
+        <div>
+          <p class="font-admin-data text-sm font-bold text-on-surface">Browse Suites</p>
+          <p class="text-xs text-on-surface-variant">Add a new reservation</p>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant ml-auto group-hover:translate-x-1 transition-transform">chevron_right</span>
+      </a>
+    </aside>
+
+    <!-- Reservations -->
+    <div class="lg:col-span-9 space-y-8">
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="flex items-center justify-center py-24">
+        <div class="flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-4xl text-primary animate-spin">progress_activity</span>
+          <p class="text-on-surface-variant font-body-md">Loading your reservations...</p>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div *ngIf="!loading && displayed.length === 0"
+        class="flex flex-col items-center justify-center py-24 text-center bg-surface-container-low rounded-3xl border-2 border-dashed border-outline-variant">
+        <span class="material-symbols-outlined text-6xl text-outline-variant mb-6">bed</span>
+        <h2 class="font-headline-lg text-2xl text-on-surface mb-2">
+          No {{ activeTab === 'upcoming' ? 'upcoming' : 'past' }} retreats
+        </h2>
+        <p class="text-on-surface-variant max-w-sm mx-auto mb-8 font-body-md">
+          {{ activeTab === 'upcoming' ? 'Discover our curated collection of luxury suites.' : 'Your completed stays will appear here.' }}
+        </p>
+        <a *ngIf="activeTab === 'upcoming'" [routerLink]="['/rooms']"
+          class="bg-primary text-on-primary px-10 py-4 rounded-full font-body-md shadow-lg hover:opacity-90 cursor-pointer">
+          Explore Our Suites
+        </a>
+      </div>
+
+      <!-- Cards -->
+      <article *ngFor="let res of displayed" [hidden]="loading"
+        class="rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-sm hover:shadow-lg transition-shadow bg-surface-container-lowest border border-outline-variant/50">
+
+        <!-- Image -->
+        <div class="w-full md:w-72 h-52 md:h-auto overflow-hidden flex-shrink-0 relative">
+          <img [src]="getRoomImage(res)" [alt]="res.roomType || 'Room'"
+            class="w-full h-full object-cover" />
+          <div *ngIf="getNights(res) > 0"
+            class="absolute top-3 left-3 bg-black/60 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+            {{ getNights(res) }} {{ getNights(res) === 1 ? 'Night' : 'Nights' }}
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="p-8 flex flex-col justify-between flex-1">
+          <div>
+            <div class="flex justify-between items-start mb-3 gap-4">
+              <div>
+                <span [class]="'text-[10px] px-3 py-1 rounded-full font-label-caps tracking-wider uppercase mb-2 inline-block ' + statusBadge(res.status)">
+                  {{ res.status === 'checked_in' ? 'Checked In' : res.status === 'checked_out' ? 'Checked Out' : (res.status | titlecase) }}
+                </span>
+                <h2 class="font-headline-lg text-xl text-on-surface mt-1">{{ res.roomType || 'Room ' + res.roomNumber }}</h2>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-label-caps text-[10px] text-outline uppercase">Total</p>
+                <p class="font-headline-lg text-xl text-primary">${{ res.totalPrice | number:'1.0-0' }}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">event_available</span>
+                <div>
+                  <p class="font-label-caps text-[10px] text-outline uppercase">Check-in</p>
+                  <p class="font-body-md text-sm text-on-surface">{{ res.checkInDate | date:'MMM d, y' }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">event_busy</span>
+                <div>
+                  <p class="font-label-caps text-[10px] text-outline uppercase">Check-out</p>
+                  <p class="font-body-md text-sm text-on-surface">{{ res.checkOutDate | date:'MMM d, y' }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">person</span>
+                <div>
+                  <p class="font-label-caps text-[10px] text-outline uppercase">Adults</p>
+                  <p class="font-body-md text-sm text-on-surface">{{ res.adultNumber }}</p>
+                </div>
+              </div>
+              <div *ngIf="res.childNumber > 0" class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-outline text-base">child_care</span>
+                <div>
+                  <p class="font-label-caps text-[10px] text-outline uppercase">Children</p>
+                  <p class="font-body-md text-sm text-on-surface">{{ res.childNumber }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap gap-3 pt-4 border-t border-outline-variant">
+            <ng-container *ngIf="res.status === 'confirmed' || res.status === 'pending'">
+              <button (click)="openEdit(res)"
+                class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-body-md text-sm hover:opacity-90 transition-all shadow-md">
+                Edit Reservation
+              </button>
+              <button (click)="cancelReservation(res.id, res.checkInDate)"
+                class="border border-error/40 text-error px-5 py-2.5 rounded-lg font-body-md text-sm hover:bg-error-container transition-colors">
+                Cancel
+              </button>
+            </ng-container>
+            <ng-container *ngIf="res.status === 'checked_in'">
+              <span class="bg-blue-100 text-blue-700 px-5 py-2.5 rounded-lg font-body-md text-sm">
+                Currently Staying ✓
+              </span>
+            </ng-container>
+            <ng-container *ngIf="res.status === 'checked_out' || res.status === 'cancelled'">
+              <button (click)="bookAgain(res)"
+                class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-body-md text-sm hover:opacity-90 shadow-md">
+                Book Again
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<!-- ── Edit Modal ─────────────────────────────────────────── -->
+<div *ngIf="editingId"
+  class="fixed inset-0 z-50 flex items-center justify-center p-6"
+  style="background:rgba(29,27,32,0.6); backdrop-filter:blur(4px)">
+  <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+    <button (click)="closeEdit()" class="absolute top-4 right-4 text-on-surface-variant hover:text-error transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <h3 class="font-display-luxury text-2xl text-on-surface mb-6">Edit Reservation</h3>
+
+    <div class="space-y-6">
+      <!-- Dates -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Check-In</label>
+          <input type="date" [(ngModel)]="editCheckIn"
+            class="w-full border border-outline-variant rounded-lg px-4 py-3 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Check-Out</label>
+          <input type="date" [(ngModel)]="editCheckOut"
+            class="w-full border border-outline-variant rounded-lg px-4 py-3 text-admin-data bg-surface focus:ring-1 focus:ring-primary focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Adults -->
+      <div>
+        <label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Adults</label>
+        <div class="flex items-center gap-4">
+          <button type="button" (click)="editAdults > 1 ? editAdults = editAdults - 1 : null"
+            class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-base">remove</span>
+          </button>
+          <span class="font-bold w-6 text-center text-on-surface">{{ editAdults }}</span>
+          <button type="button" (click)="editAdults = editAdults + 1"
+            class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-base">add</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Children -->
+      <div>
+        <label class="block font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">Children</label>
+        <div class="flex items-center gap-4">
+          <button type="button" (click)="editChildren > 0 ? editChildren = editChildren - 1 : null"
+            class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-base">remove</span>
+          </button>
+          <span class="font-bold w-6 text-center text-on-surface">{{ editChildren }}</span>
+          <button type="button" (click)="editChildren = editChildren + 1"
+            class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-base">add</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-8">
+      <button (click)="saveEdit()" [disabled]="editLoading"
+        class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
+        <span *ngIf="editLoading" class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+        {{ editLoading ? 'Saving...' : 'Save Changes' }}
+      </button>
+      <button (click)="closeEdit()"
+        class="flex-1 border border-outline-variant text-on-surface py-4 rounded-xl font-label-caps text-label-caps tracking-widest hover:bg-surface-container transition-colors">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div [class]="toastVisible
+  ? 'fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-50 transition-all duration-300'
+  : 'fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 z-50 transition-all duration-300 translate-y-24 opacity-0'">
+  <span class="material-symbols-outlined text-green-400">check_circle</span>
+  <span class="text-sm font-medium">{{ toast }}</span>
+</div>

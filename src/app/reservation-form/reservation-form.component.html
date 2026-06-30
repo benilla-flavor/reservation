@@ -1,0 +1,147 @@
+<div class="flex-grow relative flex items-center justify-center py-xl px-margin-mobile min-h-[calc(100vh-80px)]">
+  <!-- Form Card -->
+  <div class="relative z-10 w-full max-w-[500px] bg-surface-container-lowest rounded-xl shadow-[0px_10px_30px_rgba(15,23,42,0.1)] p-xl border border-outline-variant/30">
+
+    <div class="mb-lg text-center">
+      <span class="material-symbols-outlined text-[32px] text-primary-container mb-sm">edit_calendar</span>
+      <h1 class="text-headline-lg text-on-surface">{{ editId ? 'Edit Reservation' : 'New Reservation' }}</h1>
+      <p class="text-body-md text-on-surface-variant mt-xs">{{ editId ? 'Update the reservation details below.' : 'Secure your upcoming stay with us.' }}</p>
+    </div>
+
+    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="space-y-lg">
+
+      <!-- Check-In Date -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="checkInDate">Check-In Date</label>
+        <div class="relative">
+          <input id="checkInDate" type="date" formControlName="checkInDate"
+            [class]="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all'"/>
+          <span *ngIf="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched"
+           class="text-error text-caption mt-xs">Check-In Date is required.</p>
+      </div>
+
+      <!-- Check-Out Date -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="checkOutDate">Check-Out Date</label>
+        <div class="relative">
+          <input id="checkOutDate" type="date" formControlName="checkOutDate"
+            [class]="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all'"/>
+          <span *ngIf="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched"
+           class="text-error text-caption mt-xs">Check-Out Date is required.</p>
+      </div>
+
+      <!-- Guest Name -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="guestName">Guest Name</label>
+        <div class="relative">
+          <input id="guestName" type="text" formControlName="guestName" placeholder="Enter full name"
+            [class]="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all placeholder:text-on-surface-variant/50'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-on-surface-variant/50'"/>
+          <span *ngIf="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched"
+           class="text-error text-caption mt-xs">Guest Name is required.</p>
+      </div>
+
+      <!-- Guest Email -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="guestEmail">Guest Email</label>
+        <div class="relative">
+          <input id="guestEmail" type="email" formControlName="guestEmail" placeholder="email@example.com"
+            [class]="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all placeholder:text-on-surface-variant/50'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-on-surface-variant/50'"/>
+          <span *ngIf="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched"
+           class="text-error text-caption mt-xs">A valid Guest Email is required.</p>
+      </div>
+
+      <!-- Room Number -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="roomNumber">Room Number</label>
+        <div class="relative">
+          <input id="roomNumber" type="number" formControlName="roomNumber" placeholder="e.g. 402"
+            [class]="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all placeholder:text-on-surface-variant/50'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-on-surface-variant/50'"/>
+          <span *ngIf="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched"
+           class="text-error text-caption mt-xs">Room Number is required.</p>
+      </div>
+
+            <!-- Adult Number -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="roomNumber">Number of Adults</label>
+        <div class="relative">
+          <input id="AdultNumber" type="number" formControlName="adultNumber" placeholder="e.g. 1-2"
+            [class]="reservationForm.get('adultNumber')?.invalid && reservationForm.get('adultNumber')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all placeholder:text-on-surface-variant/50'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-on-surface-variant/50'"/>
+          <span *ngIf="reservationForm.get('adultNumber')?.invalid && reservationForm.get('adultNumber')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('adultNumber')?.invalid && reservationForm.get('adultNumber')?.touched"
+           class="text-error text-caption mt-xs">Number of adults is required.</p>
+      </div>
+
+                  <!-- Child Number -->
+      <div>
+        <label class="block text-label-md font-semibold text-on-surface mb-xs" for="childNumber">Number of Children</label>
+        <div class="relative">
+          <input id="childNumber" type="number" formControlName="childNumber" placeholder="e.g. 0-2"
+            [class]="reservationForm.get('childNumber')?.invalid && reservationForm.get('childNumber')?.touched
+              ? 'w-full border border-error bg-error-container/10 rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-error/20 transition-all placeholder:text-on-surface-variant/50'
+              : 'w-full border border-outline-variant rounded-DEFAULT px-[20px] py-[12px] text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-on-surface-variant/50'"/>
+          <span *ngIf="reservationForm.get('childNumber')?.invalid && reservationForm.get('childNumber')?.touched"
+            class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-error pointer-events-none"
+            style="font-variation-settings: 'FILL' 1;">error</span>
+        </div>
+        <p *ngIf="reservationForm.get('childNumber')?.invalid && reservationForm.get('childNumber')?.touched"
+           class="text-error text-caption mt-xs">Number of adults is required.</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="pt-sm border-t border-outline-variant/30 mt-lg">
+        <button type="submit" [disabled]="!reservationForm.valid"
+          [class]="reservationForm.valid
+            ? 'w-full bg-primary text-on-primary rounded-DEFAULT px-[20px] py-[16px] text-label-md font-semibold flex justify-center items-center gap-sm transition-all mb-sm hover:opacity-90 cursor-pointer'
+            : 'w-full bg-surface-variant text-on-surface-variant opacity-70 cursor-not-allowed rounded-DEFAULT px-[20px] py-[16px] text-label-md font-semibold flex justify-center items-center gap-sm transition-all mb-sm'">
+          <span class="material-symbols-outlined text-[20px]">{{ reservationForm.valid ? 'check_circle' : 'lock' }}</span>
+          {{ editId ? 'Update Reservation' : 'Confirm Reservation' }}
+        </button>
+        <p class="text-center text-caption text-on-surface-variant mb-md" *ngIf="!reservationForm.valid">
+          Form must be complete to proceed.
+        </p>
+        <div class="text-center">
+          <a [routerLink]="['/list']"
+             class="inline-block text-secondary text-label-md hover:opacity-70 transition-opacity pb-1 border-b border-transparent hover:border-secondary cursor-pointer">
+            Cancel &amp; Return
+          </a>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

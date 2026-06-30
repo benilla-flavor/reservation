@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Papatantan | Secure Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#cfbcff",
+                        "error-container": "#ffdad6",
+                        "background": "#fdf7ff",
+                        "outline-variant": "#cbc4d2",
+                        "surface": "#fdf7ff",
+                        "surface-tint": "#6750a4",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-surface": "#1d1b20",
+                        "surface-dim": "#ded8e0",
+                        "outline": "#7a7582",
+                        "secondary-fixed": "#e9ddff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "primary": "#4f378a",
+                        "inverse-on-surface": "#f5eff7",
+                        "on-secondary-fixed": "#1f1635",
+                        "on-background": "#1d1b20",
+                        "primary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-container-high": "#ece6ee",
+                        "secondary-container": "#e1d4fd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#322f35",
+                        "surface-bright": "#fdf7ff",
+                        "on-tertiary-container": "#503d00",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "on-primary-fixed": "#22005d",
+                        "secondary": "#63597c",
+                        "primary-container": "#6750a4",
+                        "surface-container-low": "#f8f2fa",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#494551",
+                        "tertiary-container": "#c9a74d",
+                        "tertiary": "#765b00",
+                        "primary-fixed-dim": "#cfbcff",
+                        "on-secondary-container": "#645a7d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdf93",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container": "#f2ecf4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display-luxury": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "admin-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom transitions for form toggle */
+        .form-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .image-side {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-side {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .image-side { display: none; }
+            .form-side { max-width: 100%; padding: 2rem; }
+        }
+
+        /* Input underline effect */
+        .luxury-input {
+            border: none;
+            border-bottom: 1px solid #7a7582;
+            background: transparent;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .luxury-input:focus {
+            box-shadow: none;
+            border-color: #4f378a;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<main class="auth-container">
+<!-- Left Side: Visual Experience -->
+<section class="image-side hidden lg:block">
+<img alt="A serene, high-end luxury resort interior" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtWBKOAGkSW_f_ASzG_fnfvEFCi-E82VxPMugbEmThAjWjyjPbZTeBRzfj1x-hUyNmBkQf7CMnMZvPwZDtuFqzIGqLuDNgWsy4MReZBBgxKbHF5-XL1LxulUqFqE_rgKkxlT32QlYqi1EFWFDvZTpc54mDwd1Tv7NrJJH2VntzvwboNW2CJYmBC7dJ_2Ky1f8ecAAhZ4E1LBwR5ZSyxTbTYqWKRtgZ2Kv1TTIoX-8QVoiARQclf3vQQHM64"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<div class="absolute bottom-16 left-16 max-w-md">
+<h1 class="font-display-luxury text-display-luxury text-white mb-4">Papatantan</h1>
+<p class="text-white/90 font-body-md">A sanctuary of refined elegance and unparalleled comfort. Your journey into luxury begins here.</p>
+</div>
+</section>
+<!-- Right Side: Interaction Shell -->
+<section class="form-side bg-surface-container-lowest">
+<div class="mb-12 flex justify-between items-center">
+<a class="font-display-luxury text-headline-lg text-primary tracking-widest" href="#">Papatantan</a>
+<span class="material-symbols-outlined text-outline-variant cursor-pointer hover:text-primary transition-colors">language</span>
+</div>
+<div class="mb-8" id="auth-header">
+<h2 class="font-display-luxury text-headline-lg text-on-surface mb-2" id="form-title">Welcome Back</h2>
+<p class="text-on-surface-variant font-body-md" id="form-subtitle">Please enter your credentials to access your suite.</p>
+</div>
+<!-- Tab Toggle -->
+<div class="flex gap-8 border-b border-outline-variant mb-10">
+<button class="pb-2 font-label-caps text-label-caps border-b-2 border-primary text-primary transition-all" id="btn-login" onclick="toggleAuth('login')">SIGN IN</button>
+<button class="pb-2 font-label-caps text-label-caps border-b-2 border-transparent text-outline transition-all" id="btn-signup" onclick="toggleAuth('signup')">REGISTER</button>
+</div>
+<form class="space-y-8" id="auth-form" onsubmit="event.preventDefault();">
+<div class="space-y-6">
+<!-- Email Field -->
+<div class="group relative">
+<label class="font-label-caps text-[10px] text-outline uppercase tracking-widest" for="email">Email Address</label>
+<input class="luxury-input w-full font-body-md py-2 focus:ring-0" id="email" placeholder="alexander@prestige.com" required="" type="email"/>
+</div>
+<!-- Name Field (Hidden for Login) -->
+<div class="hidden space-y-6" id="signup-fields">
+<div class="group relative">
+<label class="font-label-caps text-[10px] text-outline uppercase tracking-widest" for="fullname">Full Name</label>
+<input class="luxury-input w-full font-body-md py-2 focus:ring-0" id="fullname" placeholder="Alexander Dupont" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="group relative">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-[10px] text-outline uppercase tracking-widest" for="password">Password</label>
+<a class="text-[10px] font-label-caps text-primary hover:text-primary-container transition-colors uppercase tracking-widest" href="#" id="forgot-password">Forgot Password?</a>
+</div>
+<input class="luxury-input w-full font-body-md py-2 focus:ring-0" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps text-label-caps tracking-widest hover:bg-primary-container transition-all active:scale-[0.98]" type="submit">
+<span id="submit-text">ACCESS RESERVATION</span>
+</button>
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-caps text-[10px] text-outline uppercase">Or continue with</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 border border-outline-variant rounded-lg hover:bg-surface-variant transition-colors group">
+<svg class="w-5 h-5 group-hover:scale-110 transition-transform" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-caps text-label-caps">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 border border-outline-variant rounded-lg hover:bg-surface-variant transition-colors group">
+<svg class="w-5 h-5 group-hover:scale-110 transition-transform" viewbox="0 0 24 24">
+<path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-.5-.24-1.01-.58-1.55-.58-.55 0-1.07.34-1.61.58-1.09.47-1.97.43-3.01-.6C5.58 17.85 4.3 12.59 6.51 9.07c1.1-1.74 2.91-2.8 4.6-2.8 1.3 0 2.22.46 3.12.46.88 0 2.11-.53 3.56-.41 1.63.14 2.86.73 3.66 1.83-3.11 1.85-2.61 6.12.55 7.42-1.22 2.15-2.64 4.54-4.96 4.71zm-4.32-13.88c-.06-1.95 1.63-3.72 3.49-3.9 0 0 .34 2.18-1.6 4.14-1.12 1.13-1.83-.24-1.89-.24z" fill="currentColor"></path>
+</svg>
+<span class="font-label-caps text-label-caps">Apple</span>
+</button>
+</div>
+</form>
+<footer class="mt-16 text-center">
+<p class="text-[10px] font-label-caps text-outline uppercase tracking-widest">
+                    © 2024 Papatantan Luxury Resorts. All rights reserved.
+                </p>
+</footer>
+</section>
+</main>
+<script>
+        function toggleAuth(mode) {
+            const btnLogin = document.getElementById('btn-login');
+            const btnSignup = document.getElementById('btn-signup');
+            const signupFields = document.getElementById('signup-fields');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            const submitText = document.getElementById('submit-text');
+            const forgotPass = document.getElementById('forgot-password');
+
+            if (mode === 'signup') {
+                btnSignup.classList.remove('border-transparent', 'text-outline');
+                btnSignup.classList.add('border-primary', 'text-primary');
+                btnLogin.classList.add('border-transparent', 'text-outline');
+                btnLogin.classList.remove('border-primary', 'text-primary');
+
+                signupFields.classList.remove('hidden');
+                forgotPass.classList.add('invisible');
+                formTitle.textContent = "Join the Collective";
+                formSubtitle.textContent = "Create an account to unlock exclusive privileges and benefits.";
+                submitText.textContent = "CREATE ACCOUNT";
+            } else {
+                btnLogin.classList.remove('border-transparent', 'text-outline');
+                btnLogin.classList.add('border-primary', 'text-primary');
+                btnSignup.classList.add('border-transparent', 'text-outline');
+                btnSignup.classList.remove('border-primary', 'text-primary');
+
+                signupFields.classList.add('hidden');
+                forgotPass.classList.remove('invisible');
+                formTitle.textContent = "Welcome Back";
+                formSubtitle.textContent = "Please enter your credentials to access your suite.";
+                submitText.textContent = "ACCESS RESERVATION";
+            }
+        }
+    </script>
+</body></html>

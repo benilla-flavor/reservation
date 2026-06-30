@@ -1,0 +1,31 @@
+<div class="flex items-center justify-center relative min-h-[calc(100vh-80px)] overflow-hidden">
+  <!-- Hero Background -->
+  <div class="absolute inset-0 z-0">
+    <img src="assets/lobby.png" alt="Papatantan Hotel Lobby" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-[2px]"></div>
+  </div>
+
+  <!-- Centered Content -->
+  <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-3xl px-margin-mobile md:px-lg mx-auto py-xl">
+    <h1 class="text-display-lg font-bold text-primary mb-md tracking-tight leading-[56px]">
+      Welcome to Papatantan Reservation Portal
+    </h1>
+    <p class="text-headline-md text-on-surface-variant mb-xl max-w-2xl font-normal">
+      Manage your hotel reservations with ease
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center gap-md sm:gap-lg">
+      <a [routerLink]="['/new']"
+         class="w-full sm:w-auto text-body-md font-semibold bg-primary text-on-primary px-[24px] py-[16px] rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center justify-center gap-sm cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">add_circle</span>
+        Create New Reservation
+      </a>
+      <a [routerLink]="['/list']"
+         class="w-full sm:w-auto text-body-md font-semibold bg-transparent border border-outline text-primary px-[24px] py-[16px] rounded-DEFAULT hover:border-primary hover:bg-surface-variant/50 transition-all flex items-center justify-center gap-sm cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">list_alt</span>
+        View Reservation List
+      </a>
+    </div>
+  </div>
+</div>

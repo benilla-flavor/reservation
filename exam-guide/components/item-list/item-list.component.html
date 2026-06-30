@@ -1,0 +1,57 @@
+<!-- components/item-list/item-list.component.html -->
+<div class="container mt-4">
+
+  <h2 class="mb-3">Inventory System</h2>
+
+  <!-- Search + Add button -->
+  <div class="d-flex justify-content-between mb-3">
+    <input
+      class="form-control w-50"
+      type="text"
+      placeholder="Search by name or category..."
+      [(ngModel)]="searchTerm"
+    />
+    <button class="btn btn-primary" (click)="openAdd()">+ Add Item</button>
+  </div>
+
+  <!-- Add/Edit Form (shown inline) -->
+  <app-item-form
+    *ngIf="showForm"
+    [item]="editingItem"
+    (save)="onSave($event)"
+    (cancel)="onCancel()"
+    class="mb-4 d-block"
+  ></app-item-form>
+
+  <!-- Table -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th (click)="sortBy('id')"   style="cursor:pointer">ID   {{ sortIcon('id') }}</th>
+        <th (click)="sortBy('name')" style="cursor:pointer">Name {{ sortIcon('name') }}</th>
+        <th (click)="sortBy('category')" style="cursor:pointer">Category {{ sortIcon('category') }}</th>
+        <th (click)="sortBy('quantity')" style="cursor:pointer">Quantity {{ sortIcon('quantity') }}</th>
+        <th (click)="sortBy('price')" style="cursor:pointer">Price {{ sortIcon('price') }}</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of filtered">
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price | currency }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="openEdit(item)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(item.id)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="6" class="text-center text-muted">No items found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="text-muted">Showing {{ filtered.length }} of {{ items.length }} items</p>
+</div>

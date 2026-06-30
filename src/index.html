@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Papatantan Luxury Resorts</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface-variant": "#494551",
+            "inverse-primary": "#cfbcff",
+            "surface": "#fdf7ff",
+            "on-surface": "#1d1b20",
+            "on-primary-container": "#e0d2ff",
+            "on-tertiary-fixed": "#241a00",
+            "on-background": "#1d1b20",
+            "on-secondary-fixed-variant": "#4b4263",
+            "primary-fixed": "#e9ddff",
+            "surface-variant": "#e6e0e9",
+            "secondary-container": "#e1d4fd",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#503d00",
+            "background": "#fdf7ff",
+            "secondary-fixed": "#e9ddff",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#f5eff7",
+            "surface-container-high": "#ece6ee",
+            "secondary-fixed-dim": "#cdc0e9",
+            "surface-container": "#f2ecf4",
+            "outline": "#7a7582",
+            "inverse-surface": "#322f35",
+            "tertiary-fixed-dim": "#e7c365",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#ded8e0",
+            "on-tertiary-fixed-variant": "#594400",
+            "surface-container-low": "#f8f2fa",
+            "secondary": "#63597c",
+            "primary": "#4f378a",
+            "tertiary-container": "#c9a74d",
+            "on-secondary-container": "#645a7d",
+            "surface-bright": "#fdf7ff",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#cbc4d2",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#765b00",
+            "surface-tint": "#6750a4",
+            "surface-container-highest": "#e6e0e9",
+            "on-primary-fixed": "#22005d",
+            "on-secondary-fixed": "#1f1635",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#cfbcff",
+            "tertiary-fixed": "#ffdf93",
+            "primary-container": "#6750a4",
+            "on-primary-fixed-variant": "#4f378a",
+            "on-secondary": "#ffffff",
+            "luxury-gold": "#c9a74d"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xs": "4px",
+            "sm": "8px",
+            "md": "16px",
+            "lg": "24px",
+            "xl": "40px",
+            "gutter": "24px",
+            "container-max": "1280px",
+            "margin-mobile": "16px"
+          },
+          fontFamily: {
+            "display-luxury": ["Playfair Display", "serif"],
+            "headline-lg": ["Playfair Display", "serif"],
+            "label-caps": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "admin-data": ["Inter", "sans-serif"],
+            sans: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-luxury": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "admin-data": ["14px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Admin sidebar scrollbar */
+    .admin-scroll::-webkit-scrollbar { width: 6px; }
+    .admin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .admin-scroll::-webkit-scrollbar-thumb { background: #cbc4d2; border-radius: 10px; }
+    .admin-scroll::-webkit-scrollbar-thumb:hover { background: #7a7582; }
+    /* Luxury input underline */
+    .luxury-input {
+      border: none;
+      border-bottom: 1px solid #7a7582;
+      background: transparent;
+      border-radius: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .luxury-input:focus {
+      box-shadow: none;
+      outline: none;
+      border-color: #4f378a;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen antialiased">
+  <app-root></app-root>
+</body>
+</html>

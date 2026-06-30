@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing & Seasonality Management | Papatantan Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf7ff;
+        }
+        .admin-sidebar-transition {
+            transition: transform 0.2s ease-in-out;
+        }
+        .admin-sidebar-transition:active {
+            transform: translateX(4px);
+        }
+        /* Custom Scrollbar for Admin Utility */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f2ecf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbc4d2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7a7582;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#cfbcff",
+                        "error-container": "#ffdad6",
+                        "background": "#fdf7ff",
+                        "outline-variant": "#cbc4d2",
+                        "surface": "#fdf7ff",
+                        "surface-tint": "#6750a4",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-surface": "#1d1b20",
+                        "surface-dim": "#ded8e0",
+                        "outline": "#7a7582",
+                        "secondary-fixed": "#e9ddff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "primary": "#4f378a",
+                        "inverse-on-surface": "#f5eff7",
+                        "on-secondary-fixed": "#1f1635",
+                        "on-background": "#1d1b20",
+                        "primary-fixed": "#e9ddff",
+                        "surface-variant": "#e6e0e9",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-container-high": "#ece6ee",
+                        "secondary-container": "#e1d4fd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#322f35",
+                        "surface-bright": "#fdf7ff",
+                        "on-tertiary-container": "#503d00",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "on-primary-fixed": "#22005d",
+                        "secondary": "#63597c",
+                        "primary-container": "#6750a4",
+                        "surface-container-low": "#f8f2fa",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#494551",
+                        "tertiary-container": "#c9a74d",
+                        "tertiary": "#765b00",
+                        "primary-fixed-dim": "#cfbcff",
+                        "on-secondary-container": "#645a7d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdf93",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container": "#f2ecf4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display-luxury": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "admin-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-luxury": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "admin-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-admin-data text-admin-data">
+<!-- Admin Side Bar -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline flex flex-col p-4 gap-2 z-50">
+<div class="mb-8 px-2">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-inverse-on-surface">Admin Portal</h1>
+<p class="text-on-surface-variant font-admin-data opacity-70">Operational Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Reservations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="bed">bed</span>
+<span>Room Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Guest Ledger</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-lg transition-all admin-sidebar-transition" href="#">
+<span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+<span>Housekeeping</span>
+</a>
+</nav>
+<button class="mt-4 w-full bg-primary text-on-primary py-3 rounded-lg font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+            New Booking
+        </button>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-4 mt-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img alt="Staff Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a luxury hotel manager in a sharp charcoal suit. The background is a blurred high-end hotel lobby with warm ambient lighting and marble textures. The lighting is soft and flattering, emphasizing a trustworthy and sophisticated corporate minimalist persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPUmoXlSmb4F5hVA33FS-yxcOHLpVWDA_P6QrQVrmCN2h6icPhaQGrx2mzgzvzjezwUmgU-MbNOAfTT16fYv3pOb4qdLGDwOkCzwDenFzHitoZzff2iSdBOOzCOMLCzxUfI70ELPoXjda8pxycpG-fQa6swVMUXHqCqyTgRKM4g0tp3WGyeDX4fk4fR81IEGlpf4fmkwm6hVEOkan_MdZOcegWThKPqY3OQg8bc9Oz2TfCEXvYGmsZLtuub02Zpbqqr_VPyPUZic2B"/>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-bold">Alex Chen</span>
+<span class="text-on-surface-variant text-xs opacity-70">Revenue Manager</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- Top App Bar (Admin Context) -->
+<header class="sticky top-0 bg-surface/90 backdrop-blur-md z-40 border-b border-outline-variant px-8 py-4 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<h2 class="text-headline-lg font-display-luxury text-primary">Pricing & Seasonality</h2>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+<span class="text-sm font-medium">Last updated: 14 mins ago</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="text-xs font-bold text-on-surface-variant">Holiday Overrides</span>
+<button class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none bg-primary" id="holidayToggle" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('bg-outline-variant')">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold text-admin-data flex items-center gap-2 hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Add Pricing Rule
+                </button>
+</div>
+</header>
+<!-- Content Area -->
+<section class="p-8 space-y-8">
+<!-- Global Multipliers Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Active Multiplier</span>
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<div class="mt-4">
+<p class="text-3xl font-display-luxury text-on-surface">1.25x</p>
+<p class="text-xs text-on-surface-variant mt-1">High Season (June - Aug)</p>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Avg. ADR</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="payments">payments</span>
+</div>
+<div class="mt-4">
+<p class="text-3xl font-display-luxury text-on-surface">$1,420</p>
+<p class="text-xs text-on-surface-variant mt-1">+8% from last month</p>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Weekend Peak</span>
+<span class="material-symbols-outlined text-secondary" data-icon="event_busy">event_busy</span>
+</div>
+<div class="mt-4">
+<p class="text-3xl font-display-luxury text-on-surface">+15%</p>
+<p class="text-xs text-on-surface-variant mt-1">Automatic Friday-Sunday</p>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Dynamic Yield</span>
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<div class="mt-4">
+<p class="text-3xl font-display-luxury text-on-surface">Enabled</p>
+<p class="text-xs text-on-surface-variant mt-1">AI automated adjustment</p>
+</div>
+</div>
+</div>
+<!-- Main Data Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-bold text-on-surface">Room Type Pricing Matrix</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-xs focus:ring-1 focus:ring-primary focus:outline-none w-64" placeholder="Search room type..." type="text"/>
+</div>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-variant rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant text-xs uppercase tracking-wider">
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Room Type</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Base Rate (USD)</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Weekend Surge</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Occupancy Limit</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Seasonal Multiplier</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant">Status</th>
+<th class="px-6 py-4 font-semibold border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Room" class="w-full h-full object-cover" data-alt="A luxurious minimalist hotel suite with floor-to-ceiling windows overlooking a serene coastline. Pristine white linens on a large king-sized bed, soft morning sunlight, and sophisticated deep charcoal and gold accents. Corporate minimalist style with high data clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGWRcxECyj4edM9pUCLRGxVoD3GCgf7p306GoVjxsnYs56BRGYbEmBBqQ8lblUFTOzxdHE-5AcFOnczQHvsABAJDOrVtwA5pyrFQ7N6Cn81IAvpKqn8lunYE776mwcoPYZ0LFm16thDLp0rxNHWAHa8TKxAm-ynPHPgVpHmfQqS1S5niyPAcarI49JYEoW73U_2LUWjZhvOzbKupxt3a-CyPEeTGjITB5zRyjao7KvaSbXzH7_qxORLBhwR2XuMp8BAXvLMh6nbQW"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Celestial Suite</p>
+<p class="text-xs text-on-surface-variant">Penthouse Floor</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$2,400</td>
+<td class="px-6 py-4">
+<span class="text-primary font-bold">+20%</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">2 Adults</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+<span class="text-xs">1.85x</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">Optimized</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Room" class="w-full h-full object-cover" data-alt="A modern organic hotel room with warm wood textures and cream-colored furniture. Large windows showing a lush garden at dusk with soft golden lighting. Professional architectural photography style, clean and focused on operational details for an admin dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT-p0Ee8f1X1h3ymvmsjiwo6c0h1Jb4d6QhQyCgOukF57U8j9g2qlw9qrJFRN6_iJQlqblcl7IRDM3xjBppHp3ty6ZxNsuwy5qlgbWD934MV58NanJzjVpzgJah3TmG2y10djn9ISyZuTfNt2_74_RQLIftSmgTGs79EQH7IqRoCRMdLbCoGCTN_D4dj52R0R30a_c9YMCaTQjlwEzaTwxG4m6xRXO8MZ0kFKqjAfWDcd08QVsxo7Qm_VXaTErGLmOhOvMPBbmRAIs"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Azure Pavilion</p>
+<p class="text-xs text-on-surface-variant">Ground Level / Garden</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$1,850</td>
+<td class="px-6 py-4">
+<span class="text-primary font-bold">+15%</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">4 Adults</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[60%]"></div>
+</div>
+<span class="text-xs">1.40x</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">Review Needed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Room" class="w-full h-full object-cover" data-alt="Interior of a luxury studio room with high ceilings and slate gray walls. Modern lighting fixtures casting geometric shadows. The aesthetic is professional, corporate, and minimalist, emphasizing clean lines and high-quality finishes for an administrative management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEAD02oNuZBQa8vOkSw04r1TAurkJ6_nwHb80kb-eNeANPYE4hMyWIX2osP795M53pSpM-PHjX_x_Re4q6yxnYIHIK7z0ExeetEfR7odVao7O81PTS4n1AoNytHcAgHauWZvoEedb5rWbliGENd27mj9V_JZZKxKQtG9AuBvNzUwzLSg4pqx9TZfrx7l9_8DuNgKH39ClNPfz0YZb_CsyC4ItGsKX_FJiukn94QHLd9cvkLkp-gcR_nYezLqwvZtHqqWAzqK_M3WKN"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Sanctuary Studio</p>
+<p class="text-xs text-on-surface-variant">Main Wing</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$950</td>
+<td class="px-6 py-4">
+<span class="text-primary font-bold">+10%</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">2 Adults</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+<span class="text-xs">1.15x</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">Optimized</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="Room" class="w-full h-full object-cover" data-alt="A wide-angle shot of an executive suite in a luxury resort. Warm ambient light illuminates ivory walls and dark wood accents. The image is clean, sharp, and systematic, fitting for a data-dense admin interface that requires visual clarity and professional tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC548MlLry_NOClfOUkuKGGU-H5VoYM-iGZORi7gadIjrq-A0laawJzWJi_ue4mptQoXZ8OuRZtP6UsmP4QaCkNwkVkSJcK2F73lgQ7p9aqMVeRhXKcmS2QwvMUIXTqmVt48Qz4Nme1p3z4TJTIWy4pZldhDbN7BpoR1EkxLzyUDDw2bN4DdgGpMm84sL7bMH7xMfIzzLEr4wNXhfbeGZrgalgkRZ8dtyBXDtaXFSEs49Tz71_uP46Zys7qh7WJv5mMbJYX6Kbc64Qo"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Infinity Villa</p>
+<p class="text-xs text-on-surface-variant">Beachfront Cluster</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-medium">$3,200</td>
+<td class="px-6 py-4">
+<span class="text-primary font-bold">+25%</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">6 Adults</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+<span class="text-xs">2.10x</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">Holiday Peak</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-outline-variant flex justify-between items-center text-xs text-on-surface-variant bg-surface-container-low/30">
+<span>Showing 4 of 12 Room Types</span>
+<div class="flex gap-1">
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="px-2 py-1 border border-outline-variant bg-primary text-on-primary rounded text-[10px] font-bold">1</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors">2</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors">3</button>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Secondary Bento: Seasonality Rules & Overrides -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Upcoming Seasonality Shifts -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-bold text-on-surface">Scheduled Seasonality Shifts</h3>
+<button class="text-primary text-xs font-bold hover:underline">View Calendar</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg border-l-4 border-primary">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="ac_unit">ac_unit</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface">Winter Gala Multiplier</h4>
+<span class="text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant">Starts in 12 days</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Dec 15 - Jan 05 • Global 1.45x multiplier applied to all inventory.</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg border-l-4 border-secondary">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface">Spring Refresh (Low Season)</h4>
+<span class="text-xs bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant">Scheduled</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Mar 01 - Apr 15 • Global 0.85x multiplier to incentivize early booking.</p>
+</div>
+<button class="text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Active Overrides Panel -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-bold text-on-surface">Quick Manual Overrides</h3>
+</div>
+<div class="p-6 space-y-6">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Inventory Emergency Floor</label>
+<div class="flex items-center gap-2">
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<span class="text-xs font-bold text-primary">70%</span>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-2 italic">Prevents price drops below 70% of base rate regardless of demand.</p>
+</div>
+<div class="h-px bg-outline-variant"></div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-4">Immediate Surge Logic</label>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs">Same-day flash discount (10%)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs">Hyper-surge if occupancy > 95%</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-xs">Loyalty member flat pricing</span>
+</label>
+</div>
+</div>
+<button class="w-full py-2.5 border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors text-xs">
+                            Manage All Rules
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Footer -->
+<footer class="w-full py-16 bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<span class="font-display-luxury text-headline-lg text-primary dark:text-inverse-primary">Papatantan</span>
+<p class="mt-4 text-on-surface-variant font-body-md text-body-md">Advanced yield management and luxury hospitality systems for the modern era.</p>
+</div>
+<div>
+<h4 class="font-bold mb-4">Operations</h4>
+<ul class="space-y-2 text-on-surface-variant font-body-md text-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">Pricing Matrix</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Yield Settings</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Holiday Rules</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Inventory Log</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Support</h4>
+<ul class="space-y-2 text-on-surface-variant font-body-md text-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">API Documentation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Staff Training</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">System Status</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Contact Admin</h4>
+<p class="text-on-surface-variant font-body-md text-body-md">Internal helpdesk: +1 (800) ADMIN-PAP</p>
+<div class="mt-4 flex gap-4">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="mail">mail</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary" data-icon="chat">chat</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-12 pt-8 border-t border-outline-variant flex justify-between items-center text-on-surface-variant opacity-60 text-xs">
+<span>© 2024 Papatantan Luxury Resorts. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Internal Use Only</a>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction: Toggle Switch Visual Polish
+        const holidayToggle = document.getElementById('holidayToggle');
+        holidayToggle.addEventListener('click', function() {
+            const circle = this.querySelector('span');
+            if (circle.classList.contains('translate-x-5')) {
+                circle.classList.remove('translate-x-5');
+                circle.classList.add('translate-x-0');
+            } else {
+                circle.classList.remove('translate-x-0');
+                circle.classList.add('translate-x-5');
+            }
+        });
+
+        // Simple row hover effect simulation
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = "inset 4px 0 0 #4f378a";
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = "none";
+            });
+        });
+    </script>
+</body></html>
